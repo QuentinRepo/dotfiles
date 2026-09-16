@@ -46,4 +46,4 @@ url="${stations[$selected_name]}"
 # Notify and play
 # --script-opts=ytdl_hook-ytdl_path=yt-dlp forces mpv to use the correct tool
 notify-send -u normal "Now Playing" "$selected_name"
-mpv --vid=no --script-opts=ytdl_hook-ytdl_path=$HOME/yt-dlp "$url"
+mpv --vid=no --script-opts=ytdl_hook-ytdl_path=yt-dlp "$url"
