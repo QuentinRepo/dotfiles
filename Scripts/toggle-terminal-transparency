@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 
 # Toggle terminal transparency between 1 and 0.8
-# Works for: Kitty, Ghostty, Alacritty
+# Works for: Kitty, Ghostty, Alacritty, Foot
 
 KITTY="$HOME/.config/kitty/kitty.conf"
 GHOSTTY="$HOME/.config/ghostty/config"
 ALACRITTY="$HOME/.config/alacritty/alacritty.toml"
+FOOT="$HOME/.config/foot/foot.ini"
 
 # Kitty: background_opacity 1 <-> 0.8
 if [ -f "$KITTY" ]; then
@@ -33,5 +34,15 @@ if [ -f "$ALACRITTY" ]; then
         sed -i "s/opacity = 1/opacity = 0.8/" "$ALACRITTY"
     else
         sed -i "s/opacity = 0.8/opacity = 1/" "$ALACRITTY"
+    fi
+fi
+
+# Foot: alpha 1 <-> 0.96
+if [ -f "$FOOT" ]; then
+    if grep -q "alpha=1" "$FOOT"; then
+        sed -i "s/alpha=1/alpha=0.96/" "$FOOT"
+        sed -i "s/alpha=1.0/alpha=0.96/" "$FOOT"
+    else
+        sed -i "s/alpha=[0-9.]*/alpha=1/" "$FOOT"
     fi
 fi
