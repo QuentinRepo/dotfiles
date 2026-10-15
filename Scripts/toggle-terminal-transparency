@@ -40,8 +40,8 @@ fi
 # Foot: alpha 1 <-> 0.96
 if [ -f "$FOOT" ]; then
     if grep -q "alpha=1" "$FOOT"; then
-        sed -i "s/alpha=1/alpha=0.96/" "$FOOT"
-        sed -i "s/alpha=1.0/alpha=0.96/" "$FOOT"
+        sed -i "s/alpha=1/alpha=0.93/" "$FOOT"
+        sed -i "s/alpha=1.0/alpha=0.93/" "$FOOT"
     else
         sed -i "s/alpha=[0-9.]*/alpha=1/" "$FOOT"
     fi
