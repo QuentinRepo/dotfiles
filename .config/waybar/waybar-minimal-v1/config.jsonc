@@ -2,8 +2,8 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 22,
-  "spacing": 0,
+  "height": 34,
+  "spacing": 4,
   "modules-left": ["clock", "mpris"],
   "modules-center": ["sway/workspaces", "sway/mode"],
   "modules-right": ["pulseaudio", "cpu", "memory", "disk", "bluetooth", "network", "battery", "custom/power"],

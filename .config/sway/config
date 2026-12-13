@@ -66,7 +66,6 @@ floating_modifier $mod normal
 
 # ── window rules ───────────────────────────────────────────────
 assign [app_id="tidal-hifi"] workspace number 9
-for_window [app_id="tidal-hifi"] focus
 for_window [app_id="pavucontrol"] floating enable, resize set 800 500, move position center
 for_window [app_id="nm-connection-editor"] floating enable, resize set 720 520, move position center
 for_window [app_id="io.github.kaii_lb.Overskride"] floating enable, resize set 720 560, move position center

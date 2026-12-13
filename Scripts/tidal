@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Focus Tidal if it is running, otherwise start it (native Wayland) on workspace 9.
+# Super+M: focus Tidal if it is running, otherwise start it (native Wayland)
+# on workspace 9 and jump to it once its window appears.
+# (No "for_window … focus" rule in sway: that one re-fired on song changes.)
 if swaymsg -t get_tree | grep -q '"app_id": "tidal-hifi"'; then
     swaymsg '[app_id="tidal-hifi"] focus' >/dev/null
 else
-    exec tidal-hifi --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations >/dev/null 2>&1
+    setsid -f tidal-hifi --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations >/dev/null 2>&1
+    for _ in $(seq 100); do   # wait up to 20 s for the window
+        swaymsg -t get_tree | grep -q '"app_id": "tidal-hifi"' && { swaymsg '[app_id="tidal-hifi"] focus' >/dev/null; exit 0; }
+        sleep 0.2
+    done
 fi

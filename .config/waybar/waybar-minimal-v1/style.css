@@ -1,26 +1,64 @@
 * {
   font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 13px;
+  font-size: 16px;
   min-height: 0;
   border: none;
   border-radius: 0;
 }
-window#waybar { background: #000000; color: #ffffff; }
-tooltip { background: #000000; border: 1px solid #ffffff; }
-tooltip label { color: #ffffff; }
 
-#clock, #mpris, #pulseaudio, #cpu, #memory, #disk, #bluetooth, #network, #battery, #custom-power, #mode {
+#workspaces button {
+  margin: 0;
   padding: 0 6px;
-  color: #ffffff;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #888888;
+  min-width: 0;
+  font-size: 18px;
 }
-#mpris.paused { color: #8a8a8a; }
-#workspaces button { padding: 0 3px; color: #ffffff; background: transparent; font-size: 15px; }
-#workspaces button:hover { background: #222222; box-shadow: none; }
-#workspaces button.urgent { color: #000000; background: #ffffff; }
-#mode { background: #ffffff; color: #000000; }
-#pulseaudio.muted { color: #6a6a6a; }
-#battery.warning:not(.charging) { color: #000000; background: #bbbbbb; }
-#battery.critical:not(.charging) { color: #000000; background: #ffffff; }
-#network.disconnected { color: #6a6a6a; }
-#custom-power { padding-right: 8px; }
+
+#workspaces {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+}
+
+window#waybar {
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  padding: 0;
+  margin: 0;
+}
+
+#workspaces button.focused {
+  color: white;
+  border-bottom: 2px solid white;
+}
+
+#clock {
+  margin: 0 2px;
+  padding: 0 8px;
+  color: white;
+}
+
+/* ── modules on the right: room around each icon ─────────────── */
+#mpris, #pulseaudio, #cpu, #memory, #disk, #bluetooth, #network, #battery, #custom-power {
+  padding: 0 10px;
+  color: white;
+}
+#custom-power { padding-right: 14px; }
+
+/* ── states: gray when off / muted / paused ──────────────────── */
+#mpris.paused, #pulseaudio.muted, #network.disconnected,
 #bluetooth.off, #bluetooth.disabled { color: #6a6a6a; }
+#battery.warning:not(.charging)  { color: black; background: #bbbbbb; }
+#battery.critical:not(.charging) { color: black; background: white; }
+
+/* resize mode (Super+R) and urgent workspaces: inverted, like fuzzel */
+#mode { padding: 0 10px; background: white; color: black; }
+#workspaces button.urgent { color: black; background: white; }
+#workspaces button:hover { background: rgba(255, 255, 255, 0.1); box-shadow: none; }
+
+tooltip { background: black; border: 1px solid white; }
+tooltip label { color: white; }
