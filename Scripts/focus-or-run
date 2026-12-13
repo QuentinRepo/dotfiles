@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# focus-or-run NAME COMMAND…
+# Jump to the window whose app_id (Wayland) or class (XWayland) is NAME,
+# ignoring case; if there is none, start COMMAND.
+name=$1; shift
+swaymsg -q "[app_id=\"(?i)^${name}\$\"] focus" 2>/dev/null ||
+swaymsg -q "[class=\"(?i)^${name}\$\"] focus"  2>/dev/null ||
+exec "$@"

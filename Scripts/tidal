@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Focus Tidal if it is running, otherwise start it (native Wayland) on workspace 9.
+if swaymsg -t get_tree | grep -q '"app_id": "tidal-hifi"'; then
+    swaymsg '[app_id="tidal-hifi"] focus' >/dev/null
+else
+    exec tidal-hifi --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations >/dev/null 2>&1
+fi

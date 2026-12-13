@@ -1,0 +1,1688 @@
+/* Monochrome Glass — see-through black/white tidal-hifi theme. Needs Settings → Theming → window transparency on. */
+
+/* ════════════════════════════════════════════════════════════════
+   GLASS TINT: the one number to change.
+   The last value is how black the window is:
+     0    = fully see-through
+     0.78 = glassy
+     0.94 = almost black, wallpaper barely visible (same as the settings window)
+     1    = solid black
+   Save, then in Tidal: Settings → Theming → pick another theme and pick this one again.
+   ════════════════════════════════════════════════════════════════ */
+:root { --glass-tint: rgba(0, 0, 0, 0.94); }
+html {
+  --sidebar-background: rgba(0, 0, 0, 0.25);
+  --sidebar-hover-background: rgba(255, 255, 255, 0.08);
+  --sidebar-menu-top-text: #8a8a8a;
+  --sidebar-menu-playlist-text: #8a8a8a;
+  --search-background: rgba(0, 0, 0, 0.25);
+  --main-background: transparent;
+  --main-navigation-control-background: rgba(0, 0, 0, 0.25);
+  --main-feed-button-background: rgba(0, 0, 0, 0.25);
+  --player-control-background: rgba(0, 0, 0, 0.35);
+  --player-control-active-button: #ffffff;
+  --player-progress-bar: #ffffff;
+  --indicator-hifi-background: #ffffff;
+  --indicator-hifi-span: rgba(0, 0, 0, 0.25);
+  --player-control-favorite: #ffffff;
+  --search-dialog-background: rgba(0, 0, 0, 0.35);
+  --right-queue-background: rgba(0, 0, 0, 0.25);
+  --market-divider-fill-color: transparent;
+  --market-header-divider-color: transparent;
+  --market-core-divider-10-color: transparent;
+  --market-core-divider-20-color: transparent;
+  --market-row-normal-state-separator-color: transparent;
+  --market-row-hover-state-separator-color: transparent;
+  --market-row-hover-state-bg-color: transparent;
+  --market-row-normal-state-bg-color: transparent;
+}
+
+#sidebar {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=_sidebarWrapper_] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+#sidebar [class*=_header_] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=_navigationItem_] {
+  color: #8a8a8a;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+[class*=_navigationItem_]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+[class*=_navigationItem_][data-status=active], [class*=_navigationItem_][aria-current=page] {
+  color: #ffffff;
+}
+
+[class*=_contentItem_] {
+  color: #8a8a8a;
+  transition: background-color 0.15s ease;
+}
+[class*=_contentItem_]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #cccccc;
+}
+[class*=_contentItem_][data-status=active] {
+  color: #ffffff;
+}
+
+[class*=_collectionWrapper_] {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[class*=_fixedNavigation_] {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+#sidebar ::-webkit-scrollbar {
+  width: 6px;
+}
+
+#sidebar ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+
+#sidebar ::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+[class*=_actionButton_] {
+  color: #8a8a8a;
+}
+[class*=_actionButton_]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+#mainHeader {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[data-test=header] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[data-test=navigation-arrows] button {
+  color: #8a8a8a;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+[data-test=navigation-arrows] button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+[data-test=navigation-arrows] button:disabled {
+  color: rgba(255, 255, 255, 0.1);
+}
+
+[class*=_logo_][href="/"] {
+  color: #ffffff;
+}
+
+[class*=_buttonContainer_] button {
+  color: #8a8a8a;
+}
+[class*=_buttonContainer_] button:hover {
+  color: #ffffff;
+}
+
+[class*=_searchField_][class*=_searchField_] {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  border-color: transparent;
+  border-radius: 0;
+}
+[class*=_searchField_][class*=_searchField_]::placeholder {
+  color: #8a8a8a;
+}
+[class*=_searchField_][class*=_searchField_]:focus {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+input[class*=_searchField_] {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  border-color: transparent;
+  border-radius: 0;
+}
+input[class*=_searchField_]::placeholder {
+  color: #8a8a8a;
+}
+input[class*=_searchField_]:focus {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=_searchFieldWithPopover_] [class*=_container_] {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-color: transparent;
+  border-radius: 0;
+}
+[class*=_searchFieldWithPopover_] [class*=_container_]:focus-within {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=_searchFieldFilter_] {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+#main {
+  background-color: transparent;
+}
+
+[class*=_mainContainer_] {
+  background-color: transparent;
+}
+
+[class*=_containerRow_] {
+  background-color: transparent;
+}
+[class*=_containerRow_]:hover {
+  background-color: transparent !important;
+}
+
+.mainContent {
+  color: #ffffff;
+}
+
+[class*=_headerContainer_] {
+  background-color: transparent;
+}
+
+[class*=_dataContainer_] {
+  background-color: transparent;
+}
+
+[class*=_detailContainer_] {
+  background-color: transparent;
+}
+
+[class*=_actionContainer_] button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+[id^=footerPlayer] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=_footerPlayerWrapper_] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=_controlWrapper_] {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=_mediaControlButtons_] button {
+  color: #8a8a8a;
+}
+[class*=_mediaControlButtons_] button:hover {
+  color: #ffffff;
+}
+[class*=_mediaControlButtons_] button[data-status=playing], [class*=_mediaControlButtons_] button[aria-pressed=true] {
+  color: #ffffff;
+}
+
+[class*=_progressBar_] [class*=_progressBarFill_] {
+  background-color: #ffffff;
+}
+
+[class*=_volume_] {
+  color: #8a8a8a;
+}
+[class*=_volume_]:hover {
+  color: #ffffff;
+}
+
+[class*=_trackListWrapper_] {
+  background-color: transparent;
+}
+
+[class*=_tracklistHeaderContainer_] {
+  background-color: transparent;
+}
+
+[class*=_trackRow_] {
+  color: #cccccc;
+}
+[class*=_trackRow_]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+[class*=_trackRow_][data-status=playing] {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+[class*=_mediaPlayerControls_] button {
+  color: #8a8a8a;
+}
+[class*=_mediaPlayerControls_] button:hover {
+  color: #ffffff;
+}
+[class*=_mediaPlayerControls_] button[data-status=playing] {
+  color: #ffffff;
+}
+
+[class*=_favoriteButton_] {
+  color: #8a8a8a;
+}
+[class*=_favoriteButton_]:hover {
+  color: #ffffff;
+}
+[class*=_favoriteButton_][data-favorite=true] {
+  color: #ffffff;
+}
+
+[class*=_feedModule_] {
+  background-color: transparent;
+}
+[class*=_feedModule_]:hover {
+  background-color: transparent !important;
+}
+
+[class*=_cardContainer_] {
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+[class*=_cardContainer_]:hover {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=_feedTitle_] {
+  color: #ffffff;
+}
+
+[class*=_subtitle_] {
+  color: #8a8a8a;
+}
+
+[class*=_container_][class*=_header_] {
+  background-color: transparent;
+}
+
+[class*=_sectionHeader_] {
+  background-color: transparent !important;
+}
+
+#main [class*=_header_] {
+  background-color: transparent;
+}
+
+[class*=_header_] [class*=_marketText_] {
+  color: #ffffff;
+}
+
+[class*=_headerColumn_] {
+  color: #8a8a8a;
+}
+
+[class*=_overline_] {
+  color: #8a8a8a;
+}
+
+[class*=_feedItem_],
+[class*=_feedCard_] {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[class*=_textContainer_] {
+  color: #ffffff;
+}
+
+[class*=_filter_] {
+  color: #8a8a8a;
+}
+
+a {
+  color: #cccccc;
+}
+a:hover {
+  color: #ffffff;
+}
+
+::selection {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+[class*=_queueWrapper_] {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=_modal_],
+[class*=_dialog_] {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+[class*=_contextMenuWrapper_] {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[class*=_contextMenuItem_] {
+  color: #cccccc;
+}
+[class*=_contextMenuItem_]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+#footerPlayer,
+[data-test=footer-player] {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#footerPlayer [class*=_leftColumn_] {
+  color: #ffffff;
+}
+#footerPlayer [class*=_leftColumn_] a {
+  color: #ffffff;
+}
+#footerPlayer [class*=_leftColumn_] a:hover {
+  color: #ffffff;
+}
+
+[data-test=footer-track-title] a {
+  color: #ffffff;
+}
+[data-test=footer-track-title] a:hover {
+  color: #ffffff;
+}
+
+#footerPlayer [class*=_descriptionText_] a {
+  color: #cccccc;
+}
+#footerPlayer [class*=_descriptionText_] a:hover {
+  color: #ffffff;
+}
+
+#playbackControlBar button,
+[data-test=play-controls] button {
+  color: #8a8a8a;
+  transition: color 0.15s ease;
+}
+#playbackControlBar button:hover,
+[data-test=play-controls] button:hover {
+  color: #ffffff;
+}
+#playbackControlBar button.withBackground[aria-checked=true],
+[data-test=play-controls] button.withBackground[aria-checked=true] {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+#playbackControlBar button.withBackground[aria-checked=true] path,
+[data-test=play-controls] button.withBackground[aria-checked=true] path {
+  fill: #ffffff;
+}
+
+[class*=_playbackButton_] button {
+  color: #ffffff;
+}
+
+#progressBar,
+[data-test=progress-bar] {
+  color: #ffffff;
+}
+
+[class*=_progressBarWrapper_] {
+  color: #ffffff;
+}
+
+[class*=_indicator_][class*=_fillingBlock_] {
+  background-color: #ffffff;
+}
+
+[data-test=footer-favorite-button][aria-checked=true] svg,
+[data-test=now-playing-favorite-button][aria-checked=true] svg {
+  color: #ffffff;
+}
+
+[data-test=now-playing],
+#nowPlaying,
+[class*=_nowPlayingContainer_] {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #ffffff;
+}
+
+[class*=_innerContainer_] {
+  background-color: transparent;
+}
+
+#nowPlayingHeader,
+[data-test=header-container] {
+  background-color: transparent;
+}
+
+[class*=_playingFrom_] {
+  color: #8a8a8a;
+}
+[class*=_playingFrom_] a {
+  color: #cccccc;
+}
+[class*=_playingFrom_] a:hover {
+  color: #ffffff;
+}
+
+[class*=_baseButton_][data-test=close-now-playing],
+[class*=_baseButton_][data-test=request-fullscreen],
+[class*=_closeButton_] {
+  color: #8a8a8a;
+  background-color: transparent;
+}
+[class*=_baseButton_][data-test=close-now-playing]:hover,
+[class*=_baseButton_][data-test=request-fullscreen]:hover,
+[class*=_closeButton_]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[class*=_baseButton_][data-test=close-now-playing] span,
+[class*=_baseButton_][data-test=request-fullscreen] span,
+[class*=_closeButton_] span {
+  color: #cccccc;
+}
+
+[class*=_leftColumn_][class*=_albumMediaQueries_],
+[class*=_leftColumn_] {
+  color: #ffffff;
+}
+
+.overlay[class*=_albumImageOverlay_],
+[class*=_albumImageOverlay_] {
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+[class*=_infoWrapper_] {
+  background-color: transparent;
+}
+
+[data-test=now-playing-track-title] {
+  color: #ffffff;
+}
+
+[class*=_artistNameColor_] {
+  color: #cccccc;
+}
+[class*=_artistNameColor_]:hover {
+  color: #ffffff;
+}
+
+[class*=_subTitleText_] {
+  color: #cccccc;
+}
+[class*=_subTitleText_] a {
+  color: #cccccc;
+}
+[class*=_subTitleText_] a:hover {
+  color: #ffffff;
+}
+
+[class*=_buttonsContainer_] [data-test=now-playing-favorite-button],
+[class*=_buttonsContainer_] [data-test=now-playing-context-menu] {
+  color: #8a8a8a;
+}
+[class*=_buttonsContainer_] [data-test=now-playing-favorite-button]:hover,
+[class*=_buttonsContainer_] [data-test=now-playing-context-menu]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=_tabs_][class*=_tabItems_] {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[class*=_tabItem_] {
+  color: #8a8a8a;
+  background-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+[class*=_tabItem_]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[class*=_tabItem_] span,
+[class*=_tabItem_] [data-wave-color] {
+  color: inherit !important;
+}
+[class*=_tabItem_] svg {
+  color: inherit;
+}
+
+[class*=_tabItem_][class*=_activeTab_] {
+  color: #ffffff;
+}
+
+[class*=_tabPanelStyles_] {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+[class*=_playQueueTab_] {
+  background-color: transparent;
+}
+
+[class*=_playQueueItemsContainer_],
+[data-test=nowplaying-playqueue] {
+  background-color: transparent;
+}
+
+[class*=_stickyHeader_] {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+[class*=_groupTitle_] {
+  color: #ffffff;
+  background-color: transparent;
+}
+[class*=_groupTitle_] a {
+  color: #cccccc;
+}
+[class*=_groupTitle_] a:hover {
+  color: #ffffff;
+}
+
+[class*=_clearButton_] {
+  color: #8a8a8a;
+}
+[class*=_clearButton_]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-test=playqueue-item] {
+  color: #cccccc;
+  background-color: transparent;
+}
+[data-test=playqueue-item]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=_containerPriorityHistory_] {
+  opacity: 0.6;
+}
+[class*=_containerPriorityHistory_]:hover {
+  opacity: 1;
+}
+
+[class*=_titleLink_] {
+  color: #ffffff;
+}
+[class*=_titleLink_]:hover {
+  color: #ffffff;
+}
+
+[class*=_textHigh_] {
+  color: #ffffff;
+}
+
+[class*=_nowPlayingIconContainer_] {
+  color: #ffffff;
+}
+
+[class*=_iconHigh_] {
+  color: #ffffff;
+}
+
+[class*=_artistText_] {
+  color: #8a8a8a;
+}
+[class*=_artistText_] a {
+  color: #8a8a8a;
+}
+[class*=_artistText_] a:hover {
+  color: #ffffff;
+}
+
+[class*=_titleArtistGroup_] {
+  color: #ffffff;
+}
+
+[class*=_actions_] button {
+  color: #8a8a8a;
+}
+[class*=_actions_] button:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=_removeButton_] {
+  color: #8a8a8a;
+}
+[class*=_removeButton_]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=_nowPlayingCell_] {
+  background-color: transparent;
+}
+
+[class*=_bottomGradient_] {
+  background: linear-gradient(transparent, transparent);
+}
+
+[class*=_dropContainer_] {
+  background-color: transparent;
+}
+
+[class*=_suggestionsTab_] {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+[class*=_creditsTab_] {
+  background-color: transparent;
+  color: #ffffff;
+}
+[class*=_creditsTab_] [class*=_divider_] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-test=mp-toggle-now-playing],
+[class*=_toggleButton_] {
+  color: #8a8a8a;
+}
+[data-test=mp-toggle-now-playing]:hover,
+[class*=_toggleButton_]:hover {
+  color: #ffffff;
+}
+
+[class*=_nowPlayingVisible_] {
+  background-color: inherit;
+}
+
+[class*=_toggleArrowIcon_] {
+  color: inherit;
+}
+
+[class*=_nowPlayingButton_] {
+  color: #8a8a8a;
+}
+[class*=_nowPlayingButton_]:hover {
+  color: #ffffff;
+}
+
+[data-test=playqueue-scroll]::-webkit-scrollbar {
+  width: 6px;
+}
+[data-test=playqueue-scroll]::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+[data-test=playqueue-scroll]::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.os-theme-tidal .os-scrollbar-handle {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+.os-theme-tidal .os-scrollbar-track {
+  background-color: transparent;
+}
+
+.settings-window {
+  --black: transparent;
+  --black-lighter: rgba(0, 0, 0, 0.25);
+  --black-lightest: rgba(0, 0, 0, 0.35);
+  --grey-darkest: rgba(0, 0, 0, 0.85);
+  --grey-darker: rgba(255, 255, 255, 0.08);
+  --grey: #8a8a8a;
+  --white: #ffffff;
+  --tidal-blue: #cccccc;
+  --tidal-red: #ffffff;
+  color: #ffffff;
+  background: transparent;
+  overflow: hidden;
+}
+
+.settings-window__wrapper {
+  background: transparent;
+  box-shadow: inset 0 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.settings-window__close-button:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.tabs__trigger + label {
+  color: #8a8a8a;
+}
+.tabs__trigger + label:hover {
+  color: #ffffff;
+}
+
+.tabs__trigger:checked + label {
+  color: #ffffff;
+}
+
+.tabs__separator {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.settings input:checked + label {
+  border-bottom: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.tabs__content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.group {
+  border-bottom: none;
+}
+
+.group__title {
+  color: #ffffff;
+}
+
+.group__option {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.group__options-group {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.group__options-group .group__option {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.group__content h4 {
+  color: #ffffff;
+}
+
+.group__content p,
+.group__description p {
+  color: #cccccc;
+}
+
+.group__description .text-input {
+  border-bottom: solid 1px rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.group__description .text-input:focus {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.text-input {
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.text-input::placeholder {
+  color: #8a8a8a;
+}
+
+.tags__tag {
+  background: #ffffff;
+  color: transparent;
+}
+.tags__tag:hover, .tags__tag:focus-within {
+  background: #cccccc;
+}
+
+.tags__tag__text {
+  color: inherit;
+}
+
+.tags__tag__remove {
+  color: inherit;
+  opacity: 0.8;
+}
+.tags__tag__remove:hover {
+  opacity: 1;
+}
+
+.button {
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.button:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+.button.primary {
+  background: #ffffff;
+  color: transparent;
+}
+.button.primary:hover {
+  background: #ffffff;
+}
+
+.select-input {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.select-input option {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.select-input option:disabled {
+  color: #8a8a8a;
+}
+
+.hotkey-binding kbd {
+  background: #ffffff;
+  color: transparent;
+}
+
+.hotkey-binding.editing {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.switch {
+  border: none;
+  background-color: transparent;
+}
+
+.switch input:checked + .switch__slider {
+  background-color: #ffffff;
+}
+
+.switch input:checked + .switch__slider::before {
+  background-color: transparent;
+}
+
+.switch input:focus + .switch__slider {
+  box-shadow: none;
+}
+
+.switch:has(:focus-visible) {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 40px;
+}
+
+.switch__slider {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.switch__slider::before {
+  background-color: #8a8a8a;
+}
+
+.textarea {
+  background: rgba(0, 0, 0, 0.35);
+  color: #cccccc;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer__note {
+  color: #8a8a8a;
+}
+
+.footer__button {
+  color: #cccccc;
+}
+
+.footer__button:hover {
+  color: #ffffff;
+}
+
+.external-link {
+  color: #cccccc;
+}
+.external-link:hover {
+  color: #ffffff;
+}
+
+.file-msg {
+  color: #cccccc !important;
+}
+
+#tidal-hifi-titlebar {
+  background: rgba(0, 0, 0, 0) !important;
+}
+
+[class*=sidebarWrapper] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+#sidebar [class*=header_] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=_sectionHeader_] {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+[class*=logoWrapper] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=logoButton],
+[data-test=sidebar-logo] {
+  color: #ffffff;
+}
+
+[class*=versionBadge] {
+  color: #8a8a8a;
+}
+
+[class*=submenu_] {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[class*=submenuItem] {
+  color: #8a8a8a;
+}
+[class*=submenuItem]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+[class*=collapseButton],
+[data-test=sidebar-collapse],
+[data-test=sidebar-expand] {
+  color: #8a8a8a;
+}
+[class*=collapseButton]:hover,
+[data-test=sidebar-collapse]:hover,
+[data-test=sidebar-expand]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-test=shortcut-list] [class*=shortcutItem] {
+  color: #cccccc;
+}
+[data-test=shortcut-list] [class*=shortcutItem]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[data-test=shortcut-list] [class*=textWrapper] {
+  color: #cccccc;
+}
+
+[data-test=create-folder-or-playlist] {
+  color: #8a8a8a;
+}
+[data-test=create-folder-or-playlist]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=_header_]::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+}
+
+[class*=logo_][class*=logoVisible] {
+  color: #ffffff;
+}
+
+[data-test=header-profile-menu-button],
+[class*=profileMenuButton] {
+  color: #8a8a8a;
+}
+[data-test=header-profile-menu-button]:hover,
+[class*=profileMenuButton]:hover {
+  color: #ffffff;
+}
+
+[class*=profilePicture] {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[class*=searchField] {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  border-color: transparent;
+  border-radius: 0;
+}
+[class*=searchField]::placeholder {
+  color: #8a8a8a;
+}
+[class*=searchField]:focus, [class*=searchField]:focus-within {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=searchFieldWithPopover] [class*=container] {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-color: transparent;
+  border-radius: 0;
+}
+[class*=searchFieldWithPopover] [class*=container]:focus-within {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[data-test=search-popover-container] {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.mainContent {
+  color: #ffffff;
+  background-color: transparent;
+}
+
+[class*=pageHeader] {
+  background-color: transparent;
+}
+
+[class*=feed_][data-test=home-page-feed],
+[class*=feed_] {
+  background-color: transparent;
+}
+
+[data-test=spotlight-banner] [class*=slide_] {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+[data-test=spotlight-banner] [class*=leftSection] {
+  color: #ffffff;
+}
+[data-test=spotlight-banner] [class*=brandingTitle] {
+  color: #ffffff;
+}
+
+[class*=cardContainer],
+[class*=card_] {
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+[class*=cardContainer]:hover,
+[class*=card_]:hover {
+  background-color: transparent;
+}
+
+[class*=textContent] {
+  color: #ffffff;
+}
+
+[class*=subtitle] {
+  color: #8a8a8a;
+}
+
+[class*=description] {
+  color: #cccccc;
+}
+
+[class*=headerTitleContainer] {
+  color: #ffffff;
+}
+
+[class*=headerText] {
+  color: #ffffff;
+}
+
+[class*=marketText] {
+  color: inherit;
+}
+
+[data-test=view-all-link],
+[class*=viewAllButton] {
+  color: #cccccc;
+}
+[data-test=view-all-link]:hover,
+[class*=viewAllButton]:hover {
+  color: #ffffff;
+}
+
+[class*=overlay] [class*=css-75d7zy] {
+  background-color: #ffffff;
+  color: rgba(0, 0, 0, 0.25);
+}
+
+[class*=playButtonContainer] [class*=playButtonInner] {
+  background-color: #ffffff;
+}
+
+[class*=headerContainer] {
+  background-color: transparent;
+}
+
+[class*=detailContainer] {
+  background-color: transparent;
+}
+
+[class*=sortButton] {
+  color: #8a8a8a;
+}
+[class*=sortButton]:hover {
+  color: #ffffff;
+}
+
+[class*=trackListWrapper] {
+  background-color: transparent;
+}
+
+[data-test=tracklist-row],
+[class*=trackRow_] {
+  color: #cccccc;
+}
+[data-test=tracklist-row]:hover,
+[class*=trackRow_]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+[data-test=tracklist-row][data-status=playing], [data-test=tracklist-row][data-test-is-playing=true],
+[class*=trackRow_][data-status=playing],
+[class*=trackRow_][data-test-is-playing=true] {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+[class*=album] {
+  color: #cccccc;
+}
+
+[class*=favoriteButton] {
+  color: #8a8a8a;
+}
+[class*=favoriteButton]:hover {
+  color: #ffffff;
+}
+[class*=favoriteButton][aria-checked=true] {
+  color: #ffffff;
+}
+
+[data-test=explicit-badge],
+[class*=explicitBadge],
+[data-test=quality-badge-LOSSLESS],
+[class*=qualityBadgeContainer] {
+  color: #8a8a8a;
+}
+
+#footerPlayer [class*=background_] {
+  border-top: 1px solid #ffffff !important;
+  background-color: rgba(0, 0, 0, 0.85) !important;
+}
+
+[class*=playerContent] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[data-test=track-info],
+[class*=trackInfo] {
+  color: #ffffff;
+}
+
+[class*=artworkContainer],
+[data-test=player-details-toggle-now-playing] {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[class*=trackContent] {
+  color: #ffffff;
+}
+
+[class*=titleArtistStack] {
+  color: #ffffff;
+}
+
+[class*=titleContainer] a {
+  color: #ffffff;
+}
+[class*=titleContainer] a:hover {
+  color: #ffffff;
+}
+
+[class*=artist_] [class*=item_],
+[class*=artist_] [class*=link_] {
+  color: #cccccc;
+}
+[class*=artist_] [class*=item_]:hover,
+[class*=artist_] [class*=link_]:hover {
+  color: #ffffff;
+}
+
+[class*=playingFromText] a {
+  color: #cccccc;
+}
+[class*=playingFromText] a:hover {
+  color: #ffffff;
+}
+
+#footerPlayer [class*=actions_] button {
+  color: #8a8a8a;
+}
+#footerPlayer [class*=actions_] button:hover {
+  color: #ffffff;
+}
+
+[class*=blockButton] {
+  color: #8a8a8a;
+}
+[class*=blockButton]:hover {
+  color: #ffffff;
+}
+
+[class*=contextMenuButton] {
+  color: #8a8a8a;
+}
+[class*=contextMenuButton]:hover {
+  color: #ffffff;
+}
+
+[class*=centerSection] {
+  background-color: transparent;
+}
+
+#playbackControlBar button[aria-checked=true] path,
+[data-test=play-controls] button[aria-checked=true] path {
+  fill: #ffffff;
+}
+#playbackControlBar button.withBackground, #playbackControlBar button[class*=activeButton],
+[data-test=play-controls] button.withBackground,
+[data-test=play-controls] button[class*=activeButton] {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+[class*=shuffleButton][aria-checked=true],
+[data-test=shuffle][aria-checked=true] {
+  color: #ffffff;
+}
+
+[class*=repeatButton][aria-checked=true],
+[data-test=repeat][aria-checked=true] {
+  color: #ffffff;
+}
+
+[class*=skipButton] {
+  color: #8a8a8a;
+}
+[class*=skipButton]:hover {
+  color: #ffffff;
+}
+
+[class*=playbackButton],
+[data-test=play-controls] [class*=playButtonInner] {
+  color: #ffffff;
+  background-color: transparent;
+}
+
+[class*=scrubberRow] {
+  color: #8a8a8a;
+}
+
+[class*=scrubberBar] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=scrubberTime],
+[class*=scrubberTimeText] {
+  color: #8a8a8a;
+}
+
+[class*=fillingBlock][class*=indicator] {
+  background-color: #ffffff;
+}
+
+[class*=fillingBlock][class*=range] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=knob] {
+  background-color: #ffffff;
+}
+
+[class*=toolTip] {
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+}
+
+[class*=rightSection] {
+  color: #8a8a8a;
+}
+
+[class*=utilityContainer] {
+  color: #8a8a8a;
+}
+
+[class*=utilityButtons] button {
+  color: #8a8a8a;
+}
+[class*=utilityButtons] button:hover {
+  color: #ffffff;
+}
+
+[data-test=play-queue-button] {
+  color: #8a8a8a;
+  background-color: transparent !important;
+}
+[data-test=play-queue-button]:hover {
+  color: #ffffff;
+}
+[data-test=play-queue-button][aria-pressed=true] {
+  color: #ffffff;
+}
+
+[data-test=volume] {
+  color: #8a8a8a;
+}
+[data-test=volume]:hover {
+  color: #ffffff;
+}
+
+[class*=sliderContainer] {
+  background-color: transparent;
+}
+
+[class*=newNowPlaying] {
+  background-color: transparent !important;
+  background-image: none !important;
+  --market-button-focus-ring-color: transparent;
+  --market-core-focus-ring-color: #ffffff;
+}
+
+[data-test=now-playing-similar-tracks] [class*=radioSection] [class*=card_] {
+  background-color: transparent;
+}
+[data-test=now-playing-similar-tracks] [class*=radioSection] [class*=contentContainer] {
+  color: #cccccc;
+}
+[data-test=now-playing-similar-tracks] [class*=radioSection] [class*=subtitle] {
+  color: #8a8a8a;
+}
+
+[data-test=now-playing-mixes-and-radio-header],
+[data-test=now-playing-mixes-and-radio-scroll] {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-test=now-playing-mixes-and-radio-scroll] [class*=card] {
+  background-color: transparent !important;
+}
+
+#playQueueSidebar {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: none !important;
+  border-color: transparent !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#playQueueSidebar > * {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[class*=playQueueWrapper] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+[data-test=playqueue-header] {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+[data-test=playqueue-header] [class*=headerButton] {
+  color: #8a8a8a;
+}
+[data-test=playqueue-header] [class*=headerButton]:hover {
+  color: #ffffff;
+}
+
+[data-test=playqueue-save-button],
+[data-test=playqueue-close-button] {
+  color: #8a8a8a;
+}
+[data-test=playqueue-save-button]:hover,
+[data-test=playqueue-close-button]:hover {
+  color: #ffffff;
+}
+
+[data-test=playqueue-title] {
+  color: #ffffff;
+}
+
+[class*=playQueueItemsContainer],
+[data-test=playqueue] {
+  background-color: transparent;
+}
+
+[class*=playQueueItems] {
+  background-color: transparent;
+}
+
+#playQueueSidebar [class*=stickyHeader] {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+
+[data-test=playqueue-item] {
+  color: #cccccc;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+[data-test=playqueue-item]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[data-test=playqueue-item] img {
+  border-radius: 0;
+}
+[data-test=playqueue-item] [class*=artist] {
+  color: #8a8a8a;
+}
+[data-test=playqueue-item] [class*=duration] {
+  color: #8a8a8a;
+}
+
+[class*=dragHandle] {
+  color: #8a8a8a;
+}
+[class*=dragHandle]:hover {
+  color: #ffffff;
+}
+
+[data-test=playqueue-item] [class*=more],
+[data-test=playqueue-item] [class*=menu] {
+  color: #8a8a8a;
+}
+[data-test=playqueue-item] [class*=more]:hover,
+[data-test=playqueue-item] [class*=menu]:hover {
+  color: #ffffff;
+}
+
+#playQueueSidebar [class*=actions_] button {
+  color: #8a8a8a;
+}
+#playQueueSidebar [class*=actions_] button:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=removeButton],
+[data-test=remove-button] {
+  color: #8a8a8a;
+}
+[class*=removeButton]:hover,
+[data-test=remove-button]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[class*=bottomGradient] {
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.25));
+}
+
+[data-test=playqueue-scroll]::-webkit-scrollbar {
+  width: 6px;
+}
+[data-test=playqueue-scroll]::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+[data-test=playqueue-scroll]::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+[class*=notificationWrapper] {
+  color: #ffffff;
+}
+
+[class*=marketButton][class*=primary] {
+  background-color: #ffffff;
+  color: rgba(0, 0, 0, 0.25);
+}
+[class*=marketButton][class*=primary]:hover {
+  opacity: 0.9;
+}
+[class*=marketButton][class*=secondary] {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+[class*=marketButton][class*=secondary]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[class*=marketButton][class*=tertiary] {
+  color: #8a8a8a;
+}
+[class*=marketButton][class*=tertiary]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+#tidal-hifi-titlebar {
+  background: rgba(0, 0, 0, 0) !important;
+}
+
+.settings-window {
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+.settings-window__wrapper {
+  background: transparent !important;
+}
+
+.switch input:checked + .switch__slider::before {
+  background-color: #ffffff !important;
+}
+
+.switch__slider::before {
+  background-color: #cccccc !important;
+}
+
+.hotkey-binding kbd {
+  color: #000000 !important;
+}
+
+html {
+  background: transparent !important;
+  background-color: transparent !important;
+  --market-core-fill-black-color: transparent !important;
+  --market-core-fill-black-light-mode-color: transparent !important;
+  --market-core-fill-black-dark-mode-color: transparent !important;
+  --frosted-glass-nav-blur: transparent !important;
+}
+
+body {
+  background: rgba(0, 0, 0, 0.75) !important;
+  background-color: rgba(0, 0, 0, 0.75) !important;
+}
+
+[class*=_main_],
+[class*=_mainContainer_],
+[class*=_containerRow_],
+[class*=_sidebar_],
+[class*=_sidebarWrapper_],
+[class*=_contentArea_],
+[class*=_header_],
+[class*=_sectionHeader_],
+[data-test=header] {
+  background-color: transparent !important;
+}
+
+/* ── glass layer ───────────────────────────────────────────── */
+/* one even tint over the wallpaper; panels above add a little more */
+html { background: var(--glass-tint) !important; background-color: var(--glass-tint) !important; }  /* set at the top of the file */
+body { background: transparent !important; background-color: transparent !important; }
+
+/* menus, dialogs, search popover: nearly opaque so they stay readable over content */
+[class*=_contextMenuWrapper_], [class*=submenu_], [data-test=search-popover-container],
+[class*=_modal_], [class*=_dialog_], [class*=toolTip] {
+  background-color: rgba(0, 0, 0, 0.88) !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 0 !important;
+}
+#tidal-hifi-titlebar { background: transparent !important; }
+
+/* ── monochrome extras ─────────────────────────────────────── */
+html { --indicator-hifi-span: #000000; }
+* { font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace !important; }
+::-webkit-scrollbar-thumb { border-radius: 0 !important; background-color: rgba(255, 255, 255, 0.2) !important; }
+img { border-radius: 0 !important; }
+[class*=_trackRow_][data-status=playing], [data-test=tracklist-row][data-status=playing] { box-shadow: inset 2px 0 0 #ffffff; }
+::selection { background: #ffffff; color: #000000; }
+
+/* ════════════════════════════════════════════════════════════════
+   MY TWEAKS: put your own changes here, at the very end.
+   The last rule in the file wins, so anything here overrides the theme above.
+   Add !important if a change doesn't take.
+   To turn an example on, delete the comment lines just above and below it.
+   ════════════════════════════════════════════════════════════════ */
+
+/* the now-playing bar at the bottom: solid black, darker than the rest of the window */
+#footerPlayer, [data-test=footer-player], [id^=footerPlayer], [class*=_footerPlayerWrapper_] {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-top: 1px solid #2a2a2a !important;
+}
+/* hide the blurred album cover Tidal puts behind the bar (that's what made it gray) */
+#footerPlayer [class*=background_] {
+  opacity: 0 !important;
+}
+/* no gray boxes inside the bar */
+#footerPlayer [class*=playerContent], #footerPlayer [class*=_controlWrapper_],
+#footerPlayer [class*=centerSection], #footerPlayer [class*=rightSection],
+#footerPlayer [class*=_leftColumn_] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+/* the song title in the bar */
+/*
+[data-test=footer-track-title] a {
+  font-size: 15px !important;
+  font-weight: bold !important;
+  color: #ffffff !important;
+}
+*/
+
+/* the artist name under the title */
+/*
+#footerPlayer [class*=_descriptionText_] a {
+  color: #8a8a8a !important;
+}
+*/
+
+/* the progress bar: the filled part */
+/*
+[class*=_indicator_][class*=_fillingBlock_] {
+  background-color: #ffffff !important;
+}
+*/

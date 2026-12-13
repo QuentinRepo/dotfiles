@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# btmenu — fuzzel front-end for bluetooth (bluetoothctl). No terminal needed.
+#   power on/off, scan, pair + trust + connect new devices, connect/disconnect,
+#   forget. Battery level shown when the device reports it.
+
+set -uo pipefail
+
+menu() { # $1 prompt, $2 header ; stdin = entries ; prints chosen index
+    local args=(--dmenu --index --no-sort --match-mode=fzf --minimal-lines
+                --width=52 --lines=14 --prompt="$1")
+    [[ -n ${2:-} ]] && args+=(--mesg="$2")
+    fuzzel "${args[@]}"
+}
+note() { notify-send -a bluetooth -t 4000 "$@" 2>/dev/null || true; }
+bt()   { bluetoothctl "$@" 2>/dev/null; }
+
+powered() { bt show | grep -q 'Powered: yes'; }
+info()    { bt info "$1"; }
+field()   { info "$1" | awk -F': ' -v k="$2" '$1 ~ "^[[:space:]]*"k"$" {print $2; exit}'; }
+
+icon_for() { # bluez Icon: field -> glyph
+    case $1 in
+        audio-headset|audio-headphones) echo "󰋋" ;;
+        audio-card|audio-speakers)      echo "󰓃" ;;
+        input-keyboard)                 echo "󰌌" ;;
+        input-mouse)                    echo "󰍽" ;;
+        input-gaming)                   echo "󰊴" ;;
+        phone)                          echo "󰏲" ;;
+        computer)                       echo "󰌢" ;;
+        *)                              echo "󰂯" ;;
+    esac
+}
+
+scan() {
+    note "scanning for 10s…" "put your device in pairing mode"
+    bt pairable on >/dev/null
+    timeout 11 bluetoothctl --timeout 10 scan on >/dev/null 2>&1
+}
+
+pair_connect() { # mac name
+    local mac=$1 name=$2
+    note "pairing…" "$name"
+    timeout 25 bluetoothctl pair "$mac" >/dev/null 2>&1
+    if [[ $(field "$mac" Paired) != yes ]]; then
+        note -u critical "pairing failed" "$name — if it asks for a PIN, use overskride"
+        return 1
+    fi
+    bt trust "$mac" >/dev/null
+    connect "$mac" "$name"
+}
+
+connect() {
+    local mac=$1 name=$2
+    if timeout 20 bluetoothctl connect "$mac" >/dev/null 2>&1 && [[ $(field "$mac" Connected) == yes ]]; then
+        note "connected" "$name"
+    else
+        note -u critical "could not connect" "$name — is it on and in range?"
+    fi
+}
+
+device_menu() { # mac name
+    local mac=$1 name=$2 opts=() acts=() i connected paired trusted
+    connected=$(field "$mac" Connected); paired=$(field "$mac" Paired); trusted=$(field "$mac" Trusted)
+    if [[ $paired != yes ]]; then opts+=("pair & connect"); acts+=(pair)
+    elif [[ $connected == yes ]]; then opts+=("disconnect"); acts+=(disconnect)
+    else opts+=("connect"); acts+=(connect); fi
+    if [[ $paired == yes ]]; then
+        if [[ $trusted == yes ]]; then opts+=("untrust (stop auto-connect)"); acts+=(untrust)
+        else opts+=("trust (auto-connect)"); acts+=(trust); fi
+        opts+=("forget"); acts+=(forget)
+    fi
+    opts+=("← back"); acts+=(back)
+    i=$(printf '%s\n' "${opts[@]}" | menu "$name  " "$mac") || return 0
+    case ${acts[$i]} in
+        pair)       pair_connect "$mac" "$name" ;;
+        connect)    connect "$mac" "$name" ;;
+        disconnect) bt disconnect "$mac" >/dev/null && note "disconnected" "$name" ;;
+        trust)      bt trust "$mac" >/dev/null && note "trusted" "$name" ;;
+        untrust)    bt untrust "$mac" >/dev/null && note "untrusted" "$name" ;;
+        forget)     bt remove "$mac" >/dev/null && note "forgot" "$name" ;;
+        back)       main ;;
+    esac
+}
+
+main() {
+    local rows=() macs=() names=() act=() header i
+    if ! powered; then
+        rows+=("󰂯  bluetooth on"); act+=(on)
+        header="bluetooth is off"
+    else
+        local n_conn=0 mac name info_txt state bat ic
+        # paired first, then everything else that was seen while scanning
+        while read -r _ mac name; do
+            [[ -z $mac ]] && continue
+            info_txt=$(info "$mac")
+            ic=$(icon_for "$(awk -F': ' '/Icon:/{print $2; exit}' <<<"$info_txt")")
+            state=" "; bat=""
+            if grep -q 'Connected: yes' <<<"$info_txt"; then state="●"; ((n_conn++)); fi
+            grep -q 'Paired: no' <<<"$info_txt" && state="+"
+            bat=$(grep -oP 'Battery Percentage: 0x[0-9a-f]+ \(\K[0-9]+' <<<"$info_txt")
+            rows+=("$state $ic  $name${bat:+  ·  $bat%}")
+            macs+=("$mac"); names+=("$name"); act+=(dev)
+        done < <( { bt devices Paired; bt devices | grep -vFf <(bt devices Paired | awk '{print $2}') ; } \
+                  | awk '$2 ~ /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/ && $3 !~ /^([0-9A-F]{2}-){5}[0-9A-F]{2}$/' )
+        ((${#macs[@]})) && { rows+=("─────────────"); act+=(sep); }
+        rows+=("󰂰  scan for devices");  act+=(scan)
+        rows+=("󰂲  bluetooth off");     act+=(off)
+        header="bluetooth on · $n_conn connected  (● connected  + new)"
+    fi
+    command -v overskride >/dev/null && { rows+=("󰒓  open overskride…"); act+=(gui); }
+
+    i=$(printf '%s\n' "${rows[@]}" | menu "bluetooth  " "$header") || exit 0
+    case ${act[$i]} in
+        dev)  device_menu "${macs[$i]}" "${names[$i]}" ;;
+        scan) scan; main ;;
+        on)   rfkill unblock bluetooth 2>/dev/null; bt power on >/dev/null && note "bluetooth on"; main ;;
+        off)  bt power off >/dev/null && note "bluetooth off" ;;
+        gui)  overskride & disown ;;
+        sep)  main ;;
+    esac
+}
+
+main

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Rebuild the reference layout on the current workspace (Super+Shift+Enter):
+#   ┌────────────┬────────────┐
+#   │ editor     │ cava       │
+#   ├────────────┼────────────┤
+#   │ monitor    │ fastfetch  │
+#   └────────────┴────────────┘
+# Uses the best tool that is installed: btop > htop > top for the monitor,
+# and cava, or a "now playing" line from playerctl when cava is missing.
+s() { swaymsg "$@" >/dev/null; }
+wait_for() { for _ in $(seq 50); do swaymsg -t get_tree | grep -q "\"app_id\": \"$1\"" && return; sleep 0.1; done; }
+
+monitor=$(command -v btop || command -v htop || echo top)
+if command -v cava >/dev/null; then
+    visual=(cava)
+else
+    visual=(sh -c 'while :; do clear; printf "\n  %s\n  %s\n" "$(playerctl metadata title 2>/dev/null || echo "nothing playing")" "$(playerctl metadata artist 2>/dev/null)"; sleep 2; done')
+fi
+
+s splith
+foot --app-id=rice-edit -e nvim ~/notes.txt & wait_for rice-edit
+s splith; foot --app-id=rice-cava -e "${visual[@]}" & wait_for rice-cava
+s '[app_id="rice-edit"] focus'; s splitv
+foot --app-id=rice-top -e "$monitor" & wait_for rice-top
+s '[app_id="rice-cava"] focus'; s splitv
+foot --app-id=rice-fetch sh -c 'fastfetch; exec bash' & wait_for rice-fetch
+s '[app_id="rice-edit"] resize set height 65 ppt'
+s '[app_id="rice-cava"] resize set height 50 ppt'

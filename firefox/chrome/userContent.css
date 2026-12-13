@@ -1,0 +1,114 @@
+/* ==========================================================================
+   mono — userContent.css
+   Firefox's own pages (new tab, settings, add-ons, blank) in the same
+   black / white / square look. Websites themselves are untouched.
+   ========================================================================== */
+
+/* no white flash on blank pages */
+@-moz-document url("about:blank") {
+  html, body { background: #0a0c10 !important; }
+}
+
+/* new tab / home / private */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home"), url-prefix("about:privatebrowsing") {
+  :root {
+    --newtab-background-color: #0a0c10 !important;
+    --newtab-background-color-secondary: #101318 !important;
+    --newtab-text-primary-color: #fff !important;
+    --newtab-text-secondary-color: #8a9099 !important;
+    --newtab-element-hover-color: #191d24 !important;
+    --newtab-element-active-color: #22272f !important;
+    --newtab-primary-action-background: #fff !important;
+    --newtab-primary-action-background-dimmed: #ffffff33 !important;
+    --newtab-border-color: #23282f !important;
+    --newtab-focus-border: #fff !important;
+    --newtab-focus-outline: #fff !important;
+    --newtab-textbox-focus-color: #fff !important;
+    --newtab-button-focus-border: #fff !important;
+    --color-accent-primary: #fff !important;
+    --color-accent-primary-hover: #ddd !important;
+    --focus-outline-color: #fff !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --border-radius-xlarge: 0 !important;
+  }
+  body, html { background: #0a0c10 !important; font-family: "JetBrainsMono Nerd Font", monospace !important; }
+
+  /* no Firefox logo / wordmark above the search box */
+  .logo-and-wordmark, .logo-and-wordmark-wrapper, .wordmark, .logo {
+    display: none !important;
+  }
+  /* shortcut icons: square, sitting on the black tile */
+  .top-site-icon, .rich-icon, .default-icon, .screenshot {
+    border-radius: 0 !important;
+    background-color: transparent !important;
+  }
+  .search-handoff-button, .search-inner-wrapper input, .fake-textbox,
+  .top-site-outer .tile, .top-site-outer, .context-menu, .personalize-button,
+  .card-outer, .ds-card, .ds-card-link, .weather, .search-wrapper input {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .search-handoff-button, .search-wrapper input {
+    background-color: #0a0c10 !important;
+    border: 1px solid #23282f !important;
+    color: #fff !important;
+  }
+  .search-handoff-button:hover, .search-wrapper input:focus,
+  .search-handoff-button.focused, .fake-focus .search-handoff-button {
+    border-color: #fff !important;
+  }
+  .top-site-outer .tile {
+    background: #0a0c10 !important;
+    border: 1px solid #23282f !important;
+  }
+  .top-site-outer:hover .tile { border-color: #fff !important; }
+  .top-site-outer .title { color: #8a9099 !important; }
+  .top-site-outer:hover .title { color: #fff !important; }
+  .personalize-button { background: #0a0c10 !important; border: 1px solid #23282f !important; }
+}
+
+/* settings, add-ons, about:config, downloads … */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config"),
+               url-prefix("about:downloads"), url-prefix("about:support"), url-prefix("about:profiles"),
+               url-prefix("about:logins"), url-prefix("about:protections"), url-prefix("about:settings") {
+  :root {
+    --in-content-page-background: #0a0c10 !important;
+    --in-content-page-color: #ddd !important;
+    --in-content-box-background: #101318 !important;
+    --in-content-box-border-color: #23282f !important;
+    --in-content-box-info-background: #101318 !important;
+    --in-content-border-color: #23282f !important;
+    --in-content-item-hover: #191d24 !important;
+    --in-content-item-selected: #fff !important;
+    --in-content-item-selected-text: #0a0c10 !important;
+    --in-content-button-background: #191d24 !important;
+    --in-content-button-background-hover: #22272f !important;
+    --in-content-primary-button-background: #fff !important;
+    --in-content-primary-button-background-hover: #ddd !important;
+    --in-content-primary-button-text-color: #0a0c10 !important;
+    --in-content-accent-color: #fff !important;
+    --in-content-focus-outline-color: #fff !important;
+    --in-content-link-color: #fff !important;
+    --background-color-canvas: #0a0c10 !important;
+    --background-color-box: #101318 !important;
+    --color-accent-primary: #fff !important;
+    --color-accent-primary-hover: #ddd !important;
+    --color-accent-primary-active: #bbb !important;
+    --button-background-color-primary: #fff !important;
+    --button-text-color-primary: #0a0c10 !important;
+    --link-color: #fff !important;
+    --link-color-hover: #ddd !important;
+    --focus-outline-color: #fff !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --border-radius-xlarge: 0 !important;
+    --button-border-radius: 0 !important;
+  }
+  html, body { background: #0a0c10 !important; }
+  button, input, select, .card, .navigation, .category, richlistitem, menulist, search-textbox {
+    border-radius: 0 !important;
+  }
+}

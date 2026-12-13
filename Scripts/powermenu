@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
+# powermenu — fuzzel power menu: lock, suspend, log out, reboot, shut down.
+# Bound to Super+Escape and the ⏻ button in waybar.
 
-scrDir="$HOME/.config/hypr/scripts"
+set -uo pipefail
 
-options="Shutdown\nReboot\nSuspend\nLogout"
+entries=(
+    "󰌾  lock"
+    "󰤄  suspend"
+    "󰍃  log out"
+    "󰜉  reboot"
+    "󰐥  shut down"
+)
 
-choice=$(echo -e "$options" | fuzzel --dmenu)
+i=$(printf '%s\n' "${entries[@]}" |
+    fuzzel --dmenu --index --no-sort --minimal-lines --lines=5 --width=24 --prompt="power  ") || exit 0
 
-case "$choice" in
-"Shutdown")
-	systemctl poweroff
-	;;
-"Reboot")
-	systemctl reboot
-	;;
-"Suspend")
-	systemctl suspend
-	;;
-"Logout")
-	loginctl terminate-user $USER
-	;;
+case $i in
+    0) swaylock -f ;;
+    1) swaylock -f && systemctl suspend ;;   # lock first, so the laptop wakes up locked
+    2) swaymsg exit ;;
+    3) systemctl reboot ;;
+    4) systemctl poweroff ;;
 esac

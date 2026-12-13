@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# netmenu — fuzzel front-end for NetworkManager (nmcli). Replaces the nm-applet UI.
+#   netmenu            wifi list + actions
+# Uses the same fuzzel look as the launcher. nm-applet can keep running in the
+# background: it only acts as the password agent for VPN / 802.1X prompts.
+
+set -uo pipefail
+
+ICON_WIFI=(󰤯 󰤟 󰤢 󰤥 󰤨)
+LOCK="󰌾"
+
+menu() { # $1 prompt, $2 header ; stdin = entries ; prints chosen index
+    local args=(--dmenu --index --no-sort --match-mode=fzf --minimal-lines
+                --width=52 --lines=14 --prompt="$1")
+    [[ -n ${2:-} ]] && args+=(--mesg="$2")
+    fuzzel "${args[@]}"
+}
+ask_password() {
+    fuzzel --dmenu --password --prompt-only="password  " --width=52 --mesg="$1" </dev/null
+}
+note() { notify-send -a network -t 4000 "$@" 2>/dev/null || true; }
+
+wifi_dev() { nmcli -t -f DEVICE,TYPE device | awk -F: '$2=="wifi"{print $1; exit}'; }
+
+bars() { # signal 0-100 -> icon
+    local s=$1
+    if   ((s >= 80)); then echo "${ICON_WIFI[4]}"
+    elif ((s >= 60)); then echo "${ICON_WIFI[3]}"
+    elif ((s >= 40)); then echo "${ICON_WIFI[2]}"
+    elif ((s >= 20)); then echo "${ICON_WIFI[1]}"
+    else echo "${ICON_WIFI[0]}"; fi
+}
+
+saved_wifi() { nmcli -t -f NAME,TYPE connection show | awk -F: '$2=="802-11-wireless"{print $1}'; }
+is_saved()   { saved_wifi | grep -Fxq -- "$1"; }
+
+connect() { # ssid security
+    local ssid=$1 sec=$2 out rc pw=""
+    if is_saved "$ssid"; then
+        out=$(nmcli connection up id "$ssid" 2>&1)
+    elif [[ $sec == *802.1X* ]]; then
+        note "$ssid" "enterprise network: opening the connection editor"
+        nm-connection-editor --create --type=802-11-wireless & disown
+        return
+    elif [[ -n $sec && $sec != "--" ]]; then
+        pw=$(ask_password "$ssid") || return
+        [[ -z $pw ]] && return
+        out=$(nmcli device wifi connect "$ssid" password "$pw" 2>&1)
+    else
+        out=$(nmcli device wifi connect "$ssid" 2>&1)
+    fi
+    rc=$?
+    if ((rc == 0)); then note "connected" "$ssid"
+    else
+        note -u critical "could not connect to $ssid" "${out##*Error: }"
+        # don't keep a broken profile with a wrong password around
+        [[ -n $pw ]] && nmcli connection delete id "$ssid" >/dev/null 2>&1
+    fi
+}
+
+network_menu() { # ssid security active(0/1)
+    local ssid=$1 sec=$2 active=$3 opts=() acts=() i
+    if ((active)); then opts+=("disconnect"); acts+=(disconnect)
+    else opts+=("connect"); acts+=(connect); fi
+    if is_saved "$ssid"; then
+        opts+=("forget"); acts+=(forget)
+        opts+=("edit…"); acts+=(edit)
+    fi
+    opts+=("← back"); acts+=(back)
+    i=$(printf '%s\n' "${opts[@]}" | menu "$ssid  " "") || return 0
+    case ${acts[$i]} in
+        connect)    connect "$ssid" "$sec" ;;
+        disconnect) nmcli connection down id "$ssid" >/dev/null 2>&1 && note "disconnected" "$ssid" ;;
+        forget)     nmcli connection delete id "$ssid" >/dev/null 2>&1 && note "forgot" "$ssid" ;;
+        edit)       local uuid; uuid=$(nmcli -g UUID,NAME connection show | awk -F: -v n="$ssid" '$2==n{print $1; exit}')
+                    nm-connection-editor --edit="$uuid" & disown ;;
+        back)       main ;;
+    esac
+}
+
+vpn_menu() {
+    local names=() opts=() i name state
+    while IFS=: read -r name type; do
+        [[ $type == vpn || $type == wireguard ]] || continue
+        names+=("$name")
+        if nmcli -t -f NAME connection show --active | grep -Fxq -- "$name"; then state="●"; else state="○"; fi
+        opts+=("$state  $name")
+    done < <(nmcli -t -f NAME,TYPE connection show)
+    if ((${#names[@]} == 0)); then note "no VPN connections" "add one with 'edit connections…'"; return; fi
+    i=$(printf '%s\n' "${opts[@]}" | menu "vpn  " "") || return 0
+    name=${names[$i]}
+    if [[ ${opts[$i]} == ●* ]]; then nmcli connection down id "$name" >/dev/null && note "vpn off" "$name"
+    else nmcli connection up id "$name" >/dev/null 2>&1 && note "vpn on" "$name" || note -u critical "vpn failed" "$name"; fi
+}
+
+main() {
+    local dev radio header active_ssid="" rows=() ssids=() secs=() act=() i
+    dev=$(wifi_dev)
+    radio=$(nmcli radio wifi)
+
+    if [[ $radio == enabled ]]; then
+        active_ssid=$(nmcli -t -f ACTIVE,SSID device wifi list --rescan no 2>/dev/null | awk -F: '$1=="yes"{sub(/^yes:/,""); print; exit}')
+        declare -A seen=()
+        # IN-USE:SIGNAL:SECURITY:SSID  (SSID last so ':' inside it survives)
+        while IFS=: read -r inuse signal sec ssid; do
+            ssid=${ssid//\\:/:}
+            [[ -z $ssid || -n ${seen[$ssid]:-} ]] && continue
+            seen[$ssid]=1
+            local mark=" " lock=" "
+            [[ $ssid == "$active_ssid" ]] && mark="●"
+            [[ -n $sec && $sec != "--" ]] && lock=$LOCK
+            rows+=("$mark $(bars "$signal")  $lock  $ssid")
+            ssids+=("$ssid"); secs+=("$sec"); act+=("net")
+        done < <(nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID device wifi list ifname "$dev" 2>/dev/null | sort -t: -k1,1r -k2,2nr)
+        rows+=("─────────────"); act+=(sep)
+        rows+=("󰑐  rescan");          act+=(rescan)
+        rows+=("󰖪  wifi off");        act+=(off)
+    else
+        rows+=("󰖩  wifi on");         act+=(on)
+    fi
+    rows+=("󰦝  vpn…");               act+=(vpn)
+    rows+=("󰒓  edit connections…");  act+=(editor)
+
+    if [[ -n $active_ssid ]]; then
+        local ip; ip=$(nmcli -g IP4.ADDRESS device show "$dev" | head -1)
+        header="connected · $active_ssid · ${ip%/*}"
+    elif [[ $radio == enabled ]]; then header="not connected"
+    else header="wifi is off"; fi
+
+    i=$(printf '%s\n' "${rows[@]}" | menu "wifi  " "$header") || exit 0
+    case ${act[$i]} in
+        net)    network_menu "${ssids[$i]}" "${secs[$i]}" "$([[ ${ssids[$i]} == "$active_ssid" ]] && echo 1 || echo 0)" ;;
+        rescan) note "scanning…"; nmcli device wifi rescan >/dev/null 2>&1; sleep 3; main ;;
+        off)    nmcli radio wifi off ;;
+        on)     nmcli radio wifi on; note "wifi on" "scanning…"; sleep 4; main ;;
+        vpn)    vpn_menu ;;
+        editor) nm-connection-editor & disown ;;
+        sep)    main ;;
+    esac
+}
+
+main

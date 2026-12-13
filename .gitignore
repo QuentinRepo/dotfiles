@@ -1,8 +1,21 @@
-# Fish shell auto-generated files
-.config/fish/fish_variables*
-
 # Neovim plugin lock (auto-generated)
 .config/nvim/lazy-lock.json
 
 # Binary files
 Scripts/yt-dlp
+
+# ── app data: logins, cookies, caches (never commit) ──
+.config/discord/
+.config/tidal-hifi/*
+!.config/tidal-hifi/themes/
+.config/vesktop/*
+!.config/vesktop/themes/
+.config/obsidian/
+.config/millennium/
+.config/dconf/
+.config/pulse/
+.config/go/
+.config/Electron/
+
+# backups
+*.bak

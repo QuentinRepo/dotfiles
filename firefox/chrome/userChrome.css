@@ -1,0 +1,293 @@
+/* ==========================================================================
+   mono (midnight) — userChrome.css
+   Pure black / white, square, monospace. Same language as sway/waybar/fuzzel:
+     bg #0a0c10  hover #191d24  line #23282f  border #444a54  dim #8a9099  (midnight)  fg #fff
+     selection = inverted (white block, black text)
+   Lives in ~/dotfiles/firefox/chrome, symlinked into the profile.
+   Needs toolkit.legacyUserProfileCustomizations.stylesheets = true (user.js).
+   ========================================================================== */
+
+:root {
+  --m-bg: #0a0c10;
+  --m-bg2: #101318;
+  --m-hover: #191d24;
+  --m-press: #22272f;
+  --m-line: #23282f;
+  --m-border: #444a54;
+  --m-dim: #8a9099;
+  --m-fg: #ffffff;
+  --m-font: "JetBrainsMono Nerd Font", monospace;
+
+  /* toolbars + tab strip */
+  --lwt-accent-color: var(--m-bg) !important;
+  --lwt-accent-color-inactive: var(--m-bg) !important;
+  --lwt-text-color: var(--m-dim) !important;
+  --toolbar-bgcolor: var(--m-bg) !important;
+  --toolbar-color: var(--m-fg) !important;
+  --toolbox-bgcolor: var(--m-bg) !important;
+  --toolbox-bgcolor-inactive: var(--m-bg) !important;
+  --toolbox-textcolor: var(--m-dim) !important;
+  --chrome-content-separator-color: var(--m-line) !important;
+  --toolbarbutton-icon-fill: var(--m-fg) !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --toolbarbutton-hover-background: var(--m-hover) !important;
+  --toolbarbutton-active-background: var(--m-press) !important;
+  --toolbarseparator-color: var(--m-line) !important;
+
+  /* tabs */
+  --tab-border-radius: 0 !important;
+  --tab-selected-bgcolor: var(--m-bg) !important;
+  --tab-selected-textcolor: var(--m-fg) !important;
+  --tab-hover-background-color: var(--m-hover) !important;
+  --tab-selected-shadow: none !important;
+  --tab-min-height: 30px !important;
+  --tab-block-margin: 0 !important;
+
+  /* url bar */
+  --toolbar-field-background-color: var(--m-bg) !important;
+  --toolbar-field-color: var(--m-fg) !important;
+  --toolbar-field-border-color: var(--m-line) !important;
+  --toolbar-field-focus-background-color: var(--m-bg) !important;
+  --toolbar-field-focus-color: var(--m-fg) !important;
+  --toolbar-field-focus-border-color: var(--m-fg) !important;
+  --urlbar-box-bgcolor: var(--m-hover) !important;
+  --urlbar-box-focus-bgcolor: var(--m-hover) !important;
+  --urlbar-box-hover-bgcolor: var(--m-press) !important;
+  --urlbar-box-active-bgcolor: var(--m-press) !important;
+  --urlbar-box-text-color: var(--m-fg) !important;
+  --urlbarView-highlight-background: var(--m-fg) !important;
+  --urlbarView-highlight-color: var(--m-bg) !important;
+  --urlbarView-hover-background: var(--m-hover) !important;
+  --urlbarView-separator-color: var(--m-line) !important;
+  --urlbar-icon-border-radius: 0 !important;
+
+  /* panels / popups */
+  --arrowpanel-background: var(--m-bg) !important;
+  --arrowpanel-color: var(--m-fg) !important;
+  --arrowpanel-border-color: var(--m-fg) !important;
+  --arrowpanel-border-radius: 0 !important;
+  --arrowpanel-dimmed: var(--m-hover) !important;
+  --arrowpanel-dimmed-further: var(--m-press) !important;
+  --panel-background-color: var(--m-bg) !important;
+  --panel-text-color: var(--m-fg) !important;
+  --panel-border-color: var(--m-fg) !important;
+  --panel-border-radius: 0 !important;
+  --panel-separator-color: var(--m-line) !important;
+  --panel-item-hover-bgcolor: var(--m-hover) !important;
+  --panel-item-active-bgcolor: var(--m-press) !important;
+  --panel-shadow-margin: 0px !important;
+
+  /* sidebar */
+  --sidebar-background-color: var(--m-bg) !important;
+  --sidebar-text-color: var(--m-fg) !important;
+  --sidebar-border-color: var(--m-line) !important;
+
+  /* accent = white, everywhere (buttons, toggles, focus rings) */
+  --color-accent-primary: var(--m-fg) !important;
+  --color-accent-primary-hover: #dddddd !important;
+  --color-accent-primary-active: #bbbbbb !important;
+  --button-background-color-primary: var(--m-fg) !important;
+  --button-background-color-primary-hover: #dddddd !important;
+  --button-background-color-primary-active: #bbbbbb !important;
+  --button-text-color-primary: var(--m-bg) !important;
+  --button-text-color-primary-hover: var(--m-bg) !important;
+  --focus-outline-color: var(--m-fg) !important;
+  --focus-outline: 1px solid var(--m-fg) !important;
+
+  /* kill rounding from the design tokens */
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-xlarge: 0 !important;
+}
+
+/* ---------- font ---------- */
+#navigator-toolbox, #navigator-toolbox *,
+menupopup, menuitem, menu, panel, panelview, .urlbarView, #urlbar-input,
+#sidebar-box, #sidebar-header, .findbar-textbox, findbar {
+  font-family: var(--m-font) !important;
+}
+#navigator-toolbox { font-size: 12px !important; }
+
+/* ---------- frame ---------- */
+#navigator-toolbox {
+  background: var(--m-bg) !important;
+  border-bottom: 1px solid var(--m-line) !important;
+}
+#nav-bar, #TabsToolbar, #PersonalToolbar, #titlebar {
+  background: var(--m-bg) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+#nav-bar { border-top: 1px solid var(--m-line) !important; }
+
+/* no window buttons under sway, no Firefox View, no flexible spacers */
+.titlebar-buttonbox-container,
+.titlebar-spacer,
+#firefox-view-button,
+toolbarspring { display: none !important; }
+
+/* ---------- tabs ---------- */
+.tabbrowser-tab { padding-inline: 0 !important; }
+.tabbrowser-tab .tab-background {
+  border-radius: 0 !important;
+  margin-block: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-right: 1px solid var(--m-line) !important;
+}
+.tabbrowser-tab:not([selected]) .tab-label { color: var(--m-dim) !important; }
+.tabbrowser-tab:hover:not([selected]) .tab-label { color: var(--m-fg) !important; }
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[multiselected] .tab-background {
+  background: var(--m-bg) !important;
+  box-shadow: inset 0 -2px 0 var(--m-fg) !important;
+}
+.tabbrowser-tab[selected] .tab-label { color: var(--m-fg) !important; }
+.tab-close-button { border-radius: 0 !important; opacity: 0; }
+.tabbrowser-tab:hover .tab-close-button,
+.tabbrowser-tab[selected] .tab-close-button { opacity: 0.7; }
+.tab-close-button:hover { opacity: 1 !important; background: var(--m-press) !important; }
+.tab-loading-burst, .tab-throbber::before { fill: var(--m-fg) !important; }
+#tabs-newtab-button .toolbarbutton-icon,
+#new-tab-button .toolbarbutton-icon { border-radius: 0 !important; }
+.tabbrowser-tab[soundplaying] .tab-label { text-decoration: underline 1px var(--m-dim); }
+
+/* ---------- buttons ---------- */
+toolbarbutton .toolbarbutton-icon,
+toolbarbutton .toolbarbutton-badge-stack,
+toolbarbutton .toolbarbutton-text,
+.urlbar-page-action, .identity-box-button, #tracking-protection-icon-container {
+  border-radius: 0 !important;
+}
+.toolbarbutton-badge {
+  background: var(--m-fg) !important;
+  color: var(--m-bg) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- url bar ---------- */
+#urlbar-background, #searchbar {
+  border-radius: 0 !important;
+  background: var(--m-bg) !important;
+  border: 1px solid var(--m-line) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#urlbar:hover > #urlbar-background { border-color: var(--m-border) !important; }
+#urlbar[focused] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  border-color: var(--m-fg) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#urlbar[open] > .urlbarView { border-top: 1px solid var(--m-line) !important; }
+.urlbarView-row, .urlbarView-row-inner,
+.urlbarView-favicon, .urlbarView-button,
+.search-one-offs .searchbar-engine-one-off-item,
+#urlbar-search-mode-indicator, #urlbar-label-box {
+  border-radius: 0 !important;
+}
+.urlbarView-row[selected],
+.urlbarView-row:is([selected], [aria-selected="true"]) > .urlbarView-row-inner {
+  background: var(--m-fg) !important;
+  color: var(--m-bg) !important;
+}
+.urlbarView-row[selected] .urlbarView-favicon { filter: grayscale(1); }
+.urlbarView-url, .urlbarView-action, .urlbarView-title-separator::before { color: var(--m-dim) !important; }
+.urlbarView-row[selected] :is(.urlbarView-url, .urlbarView-action) { color: #444 !important; }
+#urlbar-search-mode-indicator {
+  background: var(--m-fg) !important;
+  color: var(--m-bg) !important;
+  outline: none !important;
+}
+
+/* ---------- menus (context, hamburger, overflow) ---------- */
+menupopup, panel {
+  --panel-background: var(--m-bg) !important;
+  --panel-color: var(--m-fg) !important;
+  --panel-border-color: var(--m-fg) !important;
+  --panel-border-radius: 0 !important;
+  --panel-padding: 2px !important;
+  --panel-shadow: none !important;
+  --menuitem-border-radius: 0 !important;
+}
+menupopup, menupopup menuitem, menupopup menu, menupopup menuseparator {
+  appearance: none !important;
+}
+menupopup menuitem, menupopup menu, .subviewbutton, panelview .toolbarbutton-1 {
+  border-radius: 0 !important;
+  margin-inline: 0 !important;
+}
+menupopup menuitem[_moz-menuactive]:not([disabled]),
+menupopup menu[_moz-menuactive]:not([disabled]),
+.subviewbutton:not([disabled]):hover,
+#context-navigation menuitem[_moz-menuactive]:not([disabled]) {
+  background: var(--m-fg) !important;
+  color: var(--m-bg) !important;
+  --toolbarbutton-icon-fill: var(--m-bg);
+}
+menupopup menuitem[_moz-menuactive] .menu-iconic-accel,
+menupopup menuitem[_moz-menuactive] .menu-accel { color: #444 !important; }
+menuitem[disabled], menu[disabled] { color: #4a4a4a !important; }
+menupopup menuseparator, toolbarseparator {
+  border-top: 1px solid var(--m-line) !important;
+  appearance: none !important;
+}
+.menu-accel, .menu-iconic-accel { color: var(--m-dim) !important; }
+
+#appMenu-popup, #widget-overflow, #customizationui-widget-multiview,
+#protections-popup, #identity-popup, #permission-popup, #downloadsPanel,
+#unified-extensions-panel {
+  --arrowpanel-border-radius: 0 !important;
+}
+.panel-header, .panel-footer, .panel-subview-footer-button {
+  border-radius: 0 !important;
+}
+.panel-footer button, .footer-button, button.primary, .panel-button {
+  border-radius: 0 !important;
+}
+
+/* ---------- misc ---------- */
+#sidebar-box, #sidebar-header, #sidebar-main, sidebar-main {
+  background: var(--m-bg) !important;
+  border-color: var(--m-line) !important;
+}
+#sidebar-splitter { border-color: var(--m-line) !important; background: var(--m-line) !important; width: 1px !important; }
+findbar {
+  background: var(--m-bg) !important;
+  border-top: 1px solid var(--m-line) !important;
+}
+.findbar-textbox {
+  background: var(--m-bg) !important;
+  border: 1px solid var(--m-border) !important;
+  border-radius: 0 !important;
+  color: var(--m-fg) !important;
+}
+.findbar-textbox:focus { border-color: var(--m-fg) !important; outline: none !important; }
+.findbar-textbox[status="notfound"] { background: #191d24 !important; color: var(--m-dim) !important; }
+#tabbrowser-tabbox, #tabbrowser-tabpanels, .browserContainer, browser[type="content"] {
+  background-color: var(--m-bg) !important;
+}
+tooltip, .tooltip {
+  appearance: none !important;
+  background: var(--m-bg) !important;
+  color: var(--m-fg) !important;
+  border: 1px solid var(--m-fg) !important;
+  border-radius: 0 !important;
+  font-family: var(--m-font) !important;
+}
+#statuspanel-label {
+  background: var(--m-bg) !important;
+  color: var(--m-dim) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 0 !important;
+  font-family: var(--m-font) !important;
+}
+.notificationbox-stack notification-message, .infobar {
+  border-radius: 0 !important;
+  background: var(--m-bg) !important;
+  color: var(--m-fg) !important;
+  border: 1px solid var(--m-line) !important;
+}

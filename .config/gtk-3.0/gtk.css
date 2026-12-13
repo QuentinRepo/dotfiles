@@ -1,0 +1,104 @@
+/* mono — GTK3 (Adwaita-dark base) recolour: pure black, white accent, square.
+   Affects nm-connection-editor, Thunar, pavucontrol, blueman, … */
+@define-color theme_bg_color #000000;
+@define-color theme_fg_color #ffffff;
+@define-color theme_base_color #000000;
+@define-color theme_text_color #ffffff;
+@define-color theme_selected_bg_color #ffffff;
+@define-color theme_selected_fg_color #000000;
+@define-color insensitive_bg_color #000000;
+@define-color insensitive_fg_color #5a5a5a;
+@define-color borders #2a2a2a;
+@define-color unfocused_borders #2a2a2a;
+
+* { outline-color: #ffffff; -gtk-outline-radius: 0; }
+
+window, .background, dialog, messagedialog, .view, textview text, iconview,
+treeview.view, list, row, viewport, scrolledwindow, notebook > stack, stack, box.sidebar,
+.sidebar, placessidebar, placessidebar list, frame > border {
+  background-color: #000000;
+  color: #ffffff;
+}
+frame > border, .frame, scrolledwindow.frame { border-color: #2a2a2a; border-radius: 0; }
+
+headerbar, .titlebar, toolbar, .toolbar, actionbar, .inline-toolbar, menubar, statusbar {
+  background: #000000;
+  background-image: none;
+  border-color: #2a2a2a;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+button, combobox button, spinbutton button, .linked > button {
+  background: #000000;
+  background-image: none;
+  border: 1px solid #484848;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  color: #ffffff;
+}
+button:hover { background: #1a1a1a; border-color: #ffffff; }
+button:active, button:checked { background: #ffffff; color: #000000; border-color: #ffffff; }
+button:disabled { color: #5a5a5a; border-color: #2a2a2a; background: #000000; }
+button.flat, button.titlebutton, toolbar button, headerbar button.flat { border-color: transparent; background: transparent; }
+button.flat:hover, toolbar button:hover { background: #1a1a1a; }
+button.suggested-action { background: #ffffff; color: #000000; border-color: #ffffff; }
+button.suggested-action:hover { background: #dddddd; }
+button.destructive-action { background: #3a3a3a; color: #ffffff; border-color: #5a5a5a; }
+
+entry, spinbutton, combobox entry, searchbar entry {
+  background: #000000;
+  background-image: none;
+  border: 1px solid #484848;
+  border-radius: 0;
+  box-shadow: none;
+  color: #ffffff;
+  caret-color: #ffffff;
+}
+entry:focus, spinbutton:focus { border-color: #ffffff; box-shadow: none; }
+entry selection, textview text selection, label selection { background: #ffffff; color: #000000; }
+
+*:selected, row:selected, treeview.view:selected, iconview:selected,
+list row:selected, placessidebar row:selected, .view:selected {
+  background-color: #ffffff;
+  color: #000000;
+}
+row:hover, treeview.view:hover { background-color: #1a1a1a; }
+row:selected:hover { background-color: #dddddd; }
+treeview.view header button { background: #000000; border-color: #2a2a2a; color: #8a8a8a; }
+
+notebook > header { background: #000000; border-color: #2a2a2a; }
+notebook > header tab { color: #8a8a8a; border-radius: 0; }
+notebook > header tab:hover { color: #ffffff; box-shadow: inset 0 -2px #484848; }
+notebook > header tab:checked { color: #ffffff; box-shadow: inset 0 -2px #ffffff; }
+
+menu, .menu, .context-menu, popover, popover.background {
+  background: #000000;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  box-shadow: none;
+  color: #ffffff;
+}
+menu menuitem:hover, .menu menuitem:hover, popover modelbutton:hover { background: #ffffff; color: #000000; }
+tooltip, tooltip.background { background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff; }
+
+check, radio { background: #000000; background-image: none; border: 1px solid #8a8a8a; box-shadow: none; color: #000000; }
+check { border-radius: 0; }
+check:checked, radio:checked { background: #ffffff; border-color: #ffffff; color: #000000; }
+switch { background: #1a1a1a; border-color: #484848; }
+switch:checked { background: #ffffff; border-color: #ffffff; color: #000000; }
+switch slider { background: #8a8a8a; border-color: transparent; box-shadow: none; }
+switch:checked slider { background: #000000; }
+
+scale trough, progressbar trough, levelbar trough { background: #1a1a1a; border-color: #2a2a2a; border-radius: 0; }
+scale highlight, progressbar progress, levelbar block.filled { background: #ffffff; border-color: #ffffff; border-radius: 0; }
+scale slider { background: #ffffff; border-color: #ffffff; box-shadow: none; }
+
+scrollbar, scrollbar trough { background: transparent; border: none; }
+scrollbar slider { background: #484848; border-radius: 0; min-width: 4px; min-height: 4px; }
+scrollbar slider:hover { background: #8a8a8a; }
+
+separator { background: #2a2a2a; }
+infobar, .app-notification { background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 0; color: #ffffff; }

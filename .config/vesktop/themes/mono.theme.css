@@ -1,0 +1,250 @@
+/**
+ * @name Mono
+ * @description Pure black / white, square corners, monospace. Matches the sway/waybar/fuzzel rice.
+ * @version 1.0.0
+ * @author q
+ */
+
+/* palette ─ edit here only */
+:root {
+  --m-bg: #000000;      /* everything */
+  --m-bg2: #0d0d0d;     /* raised surfaces, inputs */
+  --m-hover: #1a1a1a;
+  --m-sel: #262626;
+  --m-line: #2a2a2a;    /* hairlines */
+  --m-line2: #484848;   /* borders */
+  --m-dim: #8a8a8a;     /* muted text */
+  --m-text: #d0d0d0;    /* body text */
+  --m-fg: #ffffff;      /* headings, accent */
+  --m-font: "DejaVu Sans Mono", "JetBrainsMono Nerd Font", monospace;
+}
+
+.theme-dark, .visual-refresh.theme-dark, .visual-refresh .theme-dark, .theme-darker, .theme-midnight {
+  /* surfaces */
+  --background-primary: var(--m-bg);
+  --background-secondary: var(--m-bg);
+  --background-secondary-alt: var(--m-bg);
+  --background-tertiary: var(--m-bg);
+  --background-floating: var(--m-bg);
+  --background-accent: var(--m-sel);
+  --background-message-hover: var(--m-bg2);
+  --background-modifier-hover: var(--m-hover);
+  --background-modifier-active: var(--m-sel);
+  --background-modifier-selected: var(--m-sel);
+  --background-modifier-accent: var(--m-line);
+  --background-mentioned: #ffffff12;
+  --background-mentioned-hover: #ffffff1c;
+  --channeltextarea-background: var(--m-bg2);
+  --input-background: var(--m-bg2);
+  --deprecated-card-bg: var(--m-bg2);
+  --activity-card-background: var(--m-bg2);
+  --modal-background: var(--m-bg);
+  --modal-footer-background: var(--m-bg);
+
+  --bg-base-primary: var(--m-bg);
+  --bg-base-secondary: var(--m-bg);
+  --bg-base-tertiary: var(--m-bg);
+  --bg-surface-raised: var(--m-bg2);
+  --bg-surface-overlay: var(--m-bg);
+  --bg-surface-overlay-tmp: var(--m-bg);
+  --bg-mod-faint: var(--m-bg2);
+  --bg-mod-subtle: var(--m-hover);
+  --bg-mod-strong: var(--m-sel);
+  --app-frame-background: var(--m-bg);
+  --app-frame-border: var(--m-line);
+  --background-base-lowest: var(--m-bg);
+  --background-base-lower: var(--m-bg);
+  --background-base-low: var(--m-bg);
+  --background-surface-high: var(--m-bg2);
+  --background-surface-higher: var(--m-hover);
+  --background-surface-highest: var(--m-sel);
+  --background-code: var(--m-bg2);
+  --background-mod-muted: var(--m-bg2);
+  --background-mod-subtle: var(--m-hover);
+  --background-mod-normal: var(--m-sel);
+  --background-mod-strong: var(--m-line2);
+  --chat-background: var(--m-bg);
+  --chat-background-default: var(--m-bg);
+  --chat-border: var(--m-line);
+  --home-background: var(--m-bg);
+  --input-background-default: var(--m-bg2);
+  --input-border-default: var(--m-line);
+  --input-border-hover: var(--m-line2);
+  --input-border-active: var(--m-fg);
+  --interactive-background-hover: var(--m-hover);
+  --interactive-background-selected: var(--m-sel);
+  --interactive-background-active: var(--m-sel);
+  --spoiler-background: var(--m-sel);
+  --spoiler-hover-background: var(--m-line2);
+
+  /* lines */
+  --border-faint: var(--m-line);
+  --border-subtle: var(--m-line);
+  --border-muted: var(--m-line);
+  --border-normal: var(--m-line2);
+  --border-strong: var(--m-dim);
+
+  /* text */
+  --text-normal: var(--m-text);
+  --text-default: var(--m-text);
+  --text-primary: var(--m-text);
+  --text-strong: var(--m-fg);
+  --text-muted: var(--m-dim);
+  --text-subtle: var(--m-dim);
+  --text-secondary: var(--m-dim);
+  --text-tertiary: #636363;
+  --text-link: var(--m-fg);
+  --text-link-low-saturation: var(--m-fg);
+  --text-brand: var(--m-fg);
+  --text-code: var(--m-text);
+  --text-positive: var(--m-fg);
+  --text-warning: var(--m-text);
+  --text-danger: var(--m-fg);
+  --text-feedback-positive: var(--m-fg);
+  --text-feedback-warning: var(--m-text);
+  --text-feedback-critical: var(--m-fg);
+  --text-feedback-info: var(--m-dim);
+  --header-primary: var(--m-fg);
+  --header-secondary: var(--m-dim);
+  --channels-default: var(--m-dim);
+  --channel-icon: var(--m-dim);
+  --channel-text-area-placeholder: #5a5a5a;
+  --input-text-default: var(--m-fg);
+  --input-placeholder-text-default: #5a5a5a;
+  --chat-text-muted: var(--m-dim);
+
+  --interactive-normal: var(--m-dim);
+  --interactive-hover: var(--m-text);
+  --interactive-active: var(--m-fg);
+  --interactive-muted: #4a4a4a;
+  --interactive-icon-default: var(--m-dim);
+  --interactive-icon-hover: var(--m-text);
+  --interactive-icon-active: var(--m-fg);
+  --interactive-text-default: var(--m-dim);
+  --interactive-text-hover: var(--m-text);
+  --interactive-text-active: var(--m-fg);
+
+  /* "brand" = white; buttons become inverted blocks */
+  --brand-260: var(--m-fg);
+  --brand-360: var(--m-fg);
+  --brand-500: var(--m-fg);
+  --brand-560: #dddddd;
+  --brand-600: #bbbbbb;
+  --brand-experiment: var(--m-fg);
+  --brand-experiment-560: #dddddd;
+  --brand-experiment-600: #bbbbbb;
+  --background-brand: var(--m-fg);
+  --control-brand-foreground: var(--m-fg);
+  --control-brand-foreground-new: var(--m-fg);
+  --button-outline-brand-border: var(--m-fg);
+  --button-outline-brand-text: var(--m-fg);
+  --button-outline-brand-background-hover: #ffffff1a;
+  --button-outline-brand-border-active: var(--m-fg);
+  --button-outline-primary-text: var(--m-text);
+  --button-secondary-background: var(--m-hover);
+  --button-secondary-background-hover: var(--m-sel);
+  --button-secondary-background-active: var(--m-line2);
+  --button-positive-background: var(--m-fg);
+  --button-positive-background-hover: #dddddd;
+  --button-danger-background: #3a3a3a;
+  --button-danger-background-hover: #4a4a4a;
+  --focus-primary: var(--m-fg);
+  --mention-foreground: var(--m-fg);
+  --mention-background: #ffffff22;
+
+  /* status dots: greys instead of green/yellow/red */
+  --status-online: #ffffff;
+  --status-idle: #9a9a9a;
+  --status-dnd: #5a5a5a;
+  --status-offline: #2e2e2e;
+  --status-speaking: #ffffff;
+  --text-status-online: #ffffff;
+  --text-status-idle: #9a9a9a;
+  --text-status-dnd: #5a5a5a;
+  --text-status-offline: #4a4a4a;
+  --status-positive: #ffffff;
+  --status-positive-background: #ffffff;
+  --status-positive-text: #000000;
+  --status-warning: #bbbbbb;
+  --status-warning-background: #bbbbbb;
+  --status-warning-text: #000000;
+  --status-danger: #ffffff;
+  --status-danger-background: #ffffff;
+  --status-danger-text: #000000;
+  --background-feedback-notification: #ffffff;
+  --background-feedback-positive: #ffffff14;
+  --background-feedback-warning: #ffffff14;
+  --background-feedback-critical: #ffffff14;
+  --background-feedback-info: #ffffff14;
+  --info-positive-foreground: var(--m-fg);
+  --info-warning-foreground: var(--m-text);
+  --info-danger-foreground: var(--m-fg);
+
+  /* scrollbars */
+  --scrollbar-auto-thumb: var(--m-line2);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-thin-thumb: var(--m-line2);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: var(--m-line2);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+
+  /* fonts */
+  --font-primary: var(--m-font);
+  --font-display: var(--m-font);
+  --font-headline: var(--m-font);
+  --font-code: var(--m-font);
+}
+
+/* square everything except avatars / status dots */
+:root, .visual-refresh {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-xxl: 0px;
+}
+[class*="button_"], [class*="lookFilled"], [class*="input_"], [class*="inputDefault"],
+[class*="channelTextArea"], [class*="scrollableContainer"], [class*="menu_"], [class*="popout"],
+[class*="modal"], [class*="root_"][role="dialog"], [class*="embedFull"], [class*="codeBlock"],
+[class*="searchBar"], [class*="container_"][class*="search"], [class*="tooltip_"],
+[class*="wrapper_"][class*="guildSeparator"], [class*="link_"], [class*="card"],
+code, pre, .hljs, [class*="markup"] code {
+  border-radius: 0 !important;
+}
+
+/* inverted primary buttons, like the fuzzel selection */
+[class*="lookFilled"][class*="colorBrand"], button[class*="colorBrand"], [class*="button_"][class*="primary_"] {
+  color: #000 !important;
+  background: #fff !important;
+}
+[class*="lookFilled"][class*="colorBrand"]:hover, button[class*="colorBrand"]:hover { background: #ddd !important; }
+
+/* context menus: white frame + inverted hover */
+[class*="menu_"] {
+  background: #000 !important;
+  border: 1px solid #fff !important;
+  box-shadow: none !important;
+}
+[class*="menu_"] [class*="item_"][class*="focused"] {
+  background: #fff !important;
+  color: #000 !important;
+}
+[class*="menu_"] [class*="item_"][class*="focused"] * { color: #000 !important; }
+
+/* tooltips */
+[class*="tooltip_"] { background: #000 !important; border: 1px solid #fff; color: #fff; box-shadow: none; }
+[class*="tooltipPointer"] { display: none; }
+
+/* selected channel / DM: thin white rail instead of a filled pill */
+[class*="modeSelected"] [class*="link_"], [class*="selected_"] > [class*="interactive_"] {
+  box-shadow: inset 2px 0 0 #fff;
+}
+
+/* server list: square icons when hovered/selected look odd, keep them round, hide the blob */
+[class*="wrapper_"][class*="guildSeparator"] { background: var(--m-line) !important; }
+
+/* tone down colourful role names a bit */
+[class*="username_"] { filter: saturate(0.6); }
+
+::selection { background: #fff; color: #000; }

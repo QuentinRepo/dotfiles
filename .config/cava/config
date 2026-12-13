@@ -1,0 +1,20 @@
+[general]
+framerate = 60
+bars = 0
+bar_width = 3
+bar_spacing = 2
+sensitivity = 100
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = noncurses
+
+[color]
+background = default
+foreground = '#e0e0e0'
+
+[smoothing]
+noise_reduction = 77

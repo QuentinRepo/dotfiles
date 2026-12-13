@@ -1,0 +1,191 @@
+# ── monochrome sway ─────────────────────────────────────────────
+# man 5 sway   |   reload: $mod+Shift+c
+# Keyboard: AZERTY (fr). Workspace keys use bindcode so &é"'(-è_çà work.
+
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+set $term foot
+set $menu fuzzel
+set $wallpaper ~/Pictures/WallPapers/wp.jpg
+# MPRIS player preference: Tidal first, then anything else
+set $player playerctl --player=tidal-hifi,%any
+
+# ── input ──────────────────────────────────────────────────────
+input type:keyboard {
+    xkb_layout fr
+    xkb_numlock enabled
+    repeat_delay 250
+    repeat_rate 50
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+    middle_emulation enabled
+    scroll_method two_finger
+    click_method clickfinger
+}
+
+# ── output ─────────────────────────────────────────────────────
+output * bg $wallpaper fill #000000
+
+# ── look ───────────────────────────────────────────────────────
+font pango:DejaVu Sans Mono 10
+default_border pixel 2
+default_floating_border pixel 2
+titlebar_border_thickness 0
+gaps inner 6
+gaps outer 2
+smart_gaps off
+hide_edge_borders none
+
+# class                 border   bg       text     indicator child_border
+client.focused          #aaaaaa  #111111  #bdbdbd  #aaaaaa   #aaaaaa
+client.focused_inactive #484848  #111111  #828282  #484848   #484848
+client.unfocused        #484848  #111111  #828282  #484848   #484848
+client.urgent           #dddddd  #dddddd  #111111  #dddddd   #dddddd
+
+seat * xcursor_theme Adwaita 24
+seat * hide_cursor when-typing enable
+
+exec_always {
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    gsettings set org.gnome.desktop.interface font-name 'DejaVu Sans 10'
+    gsettings set org.gnome.desktop.interface monospace-font-name 'DejaVu Sans Mono 10'
+}
+
+# ── behaviour ──────────────────────────────────────────────────
+workspace_auto_back_and_forth yes
+focus_follows_mouse yes
+floating_modifier $mod normal
+
+# ── window rules ───────────────────────────────────────────────
+assign [app_id="tidal-hifi"] workspace number 9
+for_window [app_id="tidal-hifi"] focus
+for_window [app_id="pavucontrol"] floating enable, resize set 800 500, move position center
+for_window [app_id="mpv"] floating enable, resize set 960 540, move position center
+for_window [window_role="pop-up"] floating enable
+for_window [window_type="dialog"] floating enable
+
+# ── autostart ──────────────────────────────────────────────────
+exec waybar
+exec mako
+exec nm-applet --indicator
+#exec swayidle -w \
+#    timeout 300 'swaylock -f' \
+#    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#    before-sleep 'swaylock -f'
+
+# ── apps ───────────────────────────────────────────────────────
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec ~/Scripts/rice-layout
+bindsym $mod+d exec $menu
+bindsym $mod+space exec $menu
+bindsym $mod+m exec ~/Scripts/tidal
+bindsym $mod+Shift+m exec $term --app-id=cava cava
+bindsym $mod+Shift+q kill
+bindsym $mod+q kill
+
+# ── tidal / media ──────────────────────────────────────────────
+bindsym --locked XF86AudioPlay exec $player play-pause
+bindsym --locked XF86AudioPause exec $player play-pause
+bindsym --locked XF86AudioNext exec $player next
+bindsym --locked XF86AudioPrev exec $player previous
+bindsym --locked XF86AudioStop exec $player stop
+bindsym $mod+F10 exec $player previous
+bindsym $mod+F11 exec $player play-pause
+bindsym $mod+F12 exec $player next
+bindsym $mod+p exec $player play-pause
+
+# ── volume / brightness ────────────────────────────────────────
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# ── screenshots ────────────────────────────────────────────────
+bindsym Print exec grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
+
+# ── session ────────────────────────────────────────────────────
+bindsym $mod+Shift+c reload
+#bindsym $mod+Escape exec swaylock -f
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
+
+# ── focus / move ───────────────────────────────────────────────
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# ── workspaces (AZERTY: keycodes 10-19 = & é " ' ( - è _ ç à) ──
+bindcode $mod+10 workspace number 1
+bindcode $mod+11 workspace number 2
+bindcode $mod+12 workspace number 3
+bindcode $mod+13 workspace number 4
+bindcode $mod+14 workspace number 5
+bindcode $mod+15 workspace number 6
+bindcode $mod+16 workspace number 7
+bindcode $mod+17 workspace number 8
+bindcode $mod+18 workspace number 9
+bindcode $mod+19 workspace number 10
+bindcode $mod+Shift+10 move container to workspace number 1
+bindcode $mod+Shift+11 move container to workspace number 2
+bindcode $mod+Shift+12 move container to workspace number 3
+bindcode $mod+Shift+13 move container to workspace number 4
+bindcode $mod+Shift+14 move container to workspace number 5
+bindcode $mod+Shift+15 move container to workspace number 6
+bindcode $mod+Shift+16 move container to workspace number 7
+bindcode $mod+Shift+17 move container to workspace number 8
+bindcode $mod+Shift+18 move container to workspace number 9
+bindcode $mod+Shift+19 move container to workspace number 10
+bindsym $mod+Tab workspace next_on_output
+bindsym $mod+Shift+Tab workspace prev_on_output
+
+# ── layout ─────────────────────────────────────────────────────
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+f floating toggle
+bindsym $mod+a focus parent
+bindsym $mod+Shift+x move scratchpad
+bindsym $mod+x scratchpad show
+
+mode "resize" {
+    bindsym $left resize shrink width 20px
+    bindsym $down resize grow height 20px
+    bindsym $up resize shrink height 20px
+    bindsym $right resize grow width 20px
+    bindsym Left resize shrink width 20px
+    bindsym Down resize grow height 20px
+    bindsym Up resize shrink height 20px
+    bindsym Right resize grow width 20px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+include /etc/sway/config.d/*

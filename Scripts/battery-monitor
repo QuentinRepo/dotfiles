@@ -1,83 +1,65 @@
 #!/usr/bin/env bash
+# battery-monitor — runs in the background (started by sway).
+#   20% and 15%  → a "low battery" notification (once each)
+#   10%          → 30 s countdown, then lock + suspend
+#   plugging in  → resets everything and cancels a running countdown
 
 CHECK_INTERVAL=60
 NOTIFY_LEVELS=(20 15)
 LOCK_LEVEL=10
 LOCK_TIMEOUT=30
+STATE_DIR="${XDG_RUNTIME_DIR:-/tmp}/battery-monitor"
 
-get_battery_path() {
-	for bat in /sys/class/power_supply/BAT*; do
-		[[ -d "$bat" ]] && {
-			echo "$bat"
-			return
-		}
-	done
-}
+BATTERY_PATH=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -1)
+[[ -z $BATTERY_PATH ]] && { echo "No battery found"; exit 1; }
 
-BATTERY_PATH=$(get_battery_path)
-[[ -z "$BATTERY_PATH" ]] && {
-	echo "No battery found"
-	exit 1
-}
-
-script_name=$(basename "$0")
-if pgrep -f "$script_name" | grep -v $$ >/dev/null 2>&1; then
-	echo "Battery monitor already running"
-	exit 0
-fi
+# only one copy at a time: hold an exclusive lock for as long as we run
+mkdir -p "$STATE_DIR"
+exec 9>"$STATE_DIR/lock"
+flock -n 9 || { echo "Battery monitor already running"; exit 0; }
 
 is_charging() {
-	local status
-	status=$(cat "$BATTERY_PATH/status" 2>/dev/null)
-	[[ "$status" == "Charging" || "$status" == "Full" ]]
+    local status; status=$(<"$BATTERY_PATH/status")
+    [[ $status == Charging || $status == Full ]]
 }
-
-get_percentage() {
-	cat "$BATTERY_PATH/capacity" 2>/dev/null || echo 100
-}
-
-is_notified() {
-	local level=$1
-	[[ -f "/tmp/battery-notified-$level" ]]
-}
-
-mark_notified() {
-	touch "/tmp/battery-notified-$1"
-}
-
-clear_notifications() {
-	rm -f /tmp/battery-notified-*
-}
+percentage()   { cat "$BATTERY_PATH/capacity" 2>/dev/null || echo 100; }
+is_notified()  { [[ -f $STATE_DIR/notified-$1 ]]; }
+mark_notified(){ touch "$STATE_DIR/notified-$1"; }
+reset()        { rm -f "$STATE_DIR"/notified-*; }
 
 lock_and_suspend() {
-	local i=$LOCK_TIMEOUT
-	while [[ $i -gt 0 ]]; do
-		notify-send -u critical -t 1100 "Battery Critical" "Suspending in ${i}s..."
-		sleep 1
-		((i--))
-	done
-	swaylock -f
-	systemctl suspend
+    local i id
+    # one notification, updated in place every second
+    id=$(notify-send -p -u critical -a battery "Battery critical" "Suspending in ${LOCK_TIMEOUT}s — plug in to cancel")
+    for ((i = LOCK_TIMEOUT; i > 0; i--)); do
+        if is_charging; then
+            notify-send -r "$id" -a battery -t 3000 "Charging" "Suspend cancelled"
+            return 1
+        fi
+        notify-send -r "$id" -u critical -a battery "Battery critical" "Suspending in ${i}s — plug in to cancel"
+        sleep 1 9>&-
+    done
+    notify-send -r "$id" -a battery -t 1 "Battery critical" "Suspending"
+    swaylock -f 9>&- && systemctl suspend
 }
 
 while true; do
-	if is_charging; then
-		clear_notifications
-	else
-		percentage=$(get_percentage)
-
-		for level in "${NOTIFY_LEVELS[@]}"; do
-			if [[ $percentage -le $level ]] && ! is_notified "$level"; then
-				notify-send -u normal "Low Battery" "${percentage}% remaining"
-				mark_notified "$level"
-			fi
-		done
-
-		if [[ $percentage -le $LOCK_LEVEL ]] && ! is_notified "lock"; then
-			lock_and_suspend
-			mark_notified "lock"
-		fi
-	fi
-
-	sleep $CHECK_INTERVAL
+    if is_charging; then
+        reset
+    else
+        p=$(percentage)
+        # one notification even if several levels were crossed at once
+        crossed=0
+        for level in "${NOTIFY_LEVELS[@]}"; do
+            if ((p <= level)) && ! is_notified "$level"; then
+                mark_notified "$level"
+                crossed=1
+            fi
+        done
+        ((crossed)) && notify-send -u normal -a battery "Low battery" "${p}% remaining"
+        if ((p <= LOCK_LEVEL)) && ! is_notified lock; then
+            lock_and_suspend && mark_notified lock
+        fi
+    fi
+    sleep "$CHECK_INTERVAL" 9>&-   # 9>&- : children must not inherit the lock
 done
