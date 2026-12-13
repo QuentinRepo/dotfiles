@@ -1,8 +1,8 @@
 # dotfiles
 
-Setup grandement inspiré de celui-ci :
-git clone https://github.com/vyrx-dev/dotfiles.git
-Refait selon mes préférences, et pour un clavier français.
+Setup grandement tiré de celui-ci :
+https://github.com/vyrx-dev/dotfiles.git
+Refait selon mes préférences, et pour un clavier français, en collaboration étroite avec claude.
 Contient des raccourcis pour steam, tidal-hifi et discord.
 
 ## Setup
