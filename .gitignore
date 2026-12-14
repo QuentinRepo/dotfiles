@@ -19,3 +19,8 @@ Scripts/yt-dlp
 
 # backups
 *.bak
+
+# app profiles/caches picked up by accident (no real settings inside)
+.config/Code - OSS/
+.config/libreoffice/
+.config/cat_installer/

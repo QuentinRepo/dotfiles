@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# toggle-terminal-transparency — switch foot between see-through and solid.
-# Bound to Super+Shift+T. foot only reads its config at start, so the change
-# applies to terminals you open after pressing it.
+# toggle-terminal-transparency — switch kitty between see-through and solid.
+# Bound to Super+Shift+T. kitty reloads its config on SIGUSR1, so every open
+# terminal changes right away (windows started with their own -o settings,
+# like superfile, keep them).
 
-FOOT="$HOME/.config/foot/foot.ini"
+CONF="$HOME/.config/kitty/kitty.conf"
 SEE_THROUGH=0.85   # your usual value
 
-if grep -q '^alpha=1$' "$FOOT"; then
-    sed -i "s/^alpha=1$/alpha=$SEE_THROUGH/" "$FOOT"
-    notify-send -a foot -t 2500 "Terminal" "see-through (new terminals)"
+if grep -qE '^background_opacity\s+1(\.0)?$' "$CONF"; then
+    sed -i -E "s/^background_opacity\s+.*/background_opacity      $SEE_THROUGH/" "$CONF"
+    msg="see-through"
 else
-    sed -i 's/^alpha=.*/alpha=1/' "$FOOT"
-    notify-send -a foot -t 2500 "Terminal" "solid (new terminals)"
+    sed -i -E 's/^background_opacity\s+.*/background_opacity      1/' "$CONF"
+    msg="solid"
 fi
+pkill -SIGUSR1 -x kitty
+notify-send -a kitty -t 2500 "Terminal" "$msg"

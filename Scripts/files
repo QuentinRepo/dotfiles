@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# files — open superfile (spf) in its own kitty window.
+#   files                → your home folder
+#   files ~/Downloads    → that folder
+#   files file:///a/b%20c.pdf  (how Firefox & co ask) → the folder holding it
+# Used by the Super+O key and as the default app for folders (inode/directory).
+
+target="${1:-$HOME}"
+
+# file:///path%20with%20spaces → /path with spaces
+if [[ $target == file://* ]]; then
+    target="${target#file://}"
+    target=$(printf '%b' "${target//%/\\x}")
+fi
+
+# superfile opens folders: for a file, open the folder that contains it
+[[ -e $target && ! -d $target ]] && target=$(dirname -- "$target")
+[[ -d $target ]] || target="$HOME"
+
+# kitty, not foot: kitty speaks the "kitty graphics" protocol superfile uses
+# for real (sharp) image previews.
+# dark blue, 94% opaque: a bit see-through, but readable even when the
+# window floats over another terminal (your normal terminals are 85%)
+exec kitty --class superfile --title superfile \
+    -o background=#010108 -o background_opacity=0.94 \
+    spf "$target"

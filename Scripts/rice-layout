@@ -18,11 +18,11 @@ else
 fi
 
 s splith
-foot --app-id=rice-edit -e nvim ~/notes.txt & wait_for rice-edit
-s splith; foot --app-id=rice-cava -e "${visual[@]}" & wait_for rice-cava
+kitty --class rice-edit nvim ~/notes.txt & wait_for rice-edit
+s splith; kitty --class rice-cava "${visual[@]}" & wait_for rice-cava
 s '[app_id="rice-edit"] focus'; s splitv
-foot --app-id=rice-top -e "$monitor" & wait_for rice-top
+kitty --class rice-top "$monitor" & wait_for rice-top
 s '[app_id="rice-cava"] focus'; s splitv
-foot --app-id=rice-fetch sh -c 'fastfetch; exec bash' & wait_for rice-fetch
+kitty --class rice-fetch sh -c 'fastfetch; exec bash' & wait_for rice-fetch
 s '[app_id="rice-edit"] resize set height 65 ppt'
 s '[app_id="rice-cava"] resize set height 50 ppt'

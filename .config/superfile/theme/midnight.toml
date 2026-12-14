@@ -1,0 +1,66 @@
+##############################################
+#                                            #
+#               Midnight Theme               #
+#                                            #
+##############################################
+# Dark blue, slightly see-through (the see-through part is the kitty window:
+# ~/Scripts/files sets its background to #0d1526 at 94%).
+#   navy #0d1526  raised #16213a  line #26324a  border #3a4864
+#   dim #7c8aa5  text #d4dcec  bright #ffffff  selection #dbe4f5 on navy
+# Docs: https://superfile.dev/configure/custom-theme/
+
+code_syntax_highlight = "nord"
+
+#-- Full Screen
+full_screen_fg = "#d4dcec"
+full_screen_bg = "#0d1526"
+
+#-- Gradient (title + progress bars)
+gradient_color = ["#3a4864", "#dbe4f5"]
+directory_icon_color = "#9fb3d9"
+
+#-- File Panel
+file_panel_fg = "#d4dcec"
+file_panel_bg = "#0d1526"
+file_panel_border = "#26324a"
+file_panel_border_active = "#9fb3d9"
+file_panel_top_directory_icon = "#9fb3d9"
+file_panel_top_path = "#7c8aa5"
+file_panel_item_selected_fg = "#0d1526"
+file_panel_item_selected_bg = "#dbe4f5"
+
+#-- Footer
+footer_fg = "#d4dcec"
+footer_bg = "#0d1526"
+footer_border = "#26324a"
+footer_border_active = "#9fb3d9"
+
+#-- Sidebar
+sidebar_fg = "#7c8aa5"
+sidebar_bg = "#0d1526"
+sidebar_title = "#dbe4f5"
+sidebar_border = "#26324a"
+sidebar_border_active = "#9fb3d9"
+sidebar_item_selected_fg = "#0d1526"
+sidebar_item_selected_bg = "#dbe4f5"
+sidebar_divider = "#26324a"
+
+#-- Modals
+modal_fg = "#d4dcec"
+modal_bg = "#0d1526"
+modal_border_active = "#9fb3d9"
+modal_cancel_fg = "#d4dcec"
+modal_cancel_bg = "#16213a"
+modal_confirm_fg = "#0d1526"
+modal_confirm_bg = "#dbe4f5"
+
+#-- Help Menu
+help_menu_hotkey = "#dbe4f5"
+help_menu_title = "#7c8aa5"
+
+#-- Special
+cursor = "#dbe4f5"
+correct = "#9fb3d9"
+error = "#e0a3a3"
+hint = "#7c8aa5"
+cancel = "#56637d"

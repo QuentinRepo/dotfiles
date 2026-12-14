@@ -3,8 +3,8 @@ vim.cmd.colorscheme("vim")
 
 vim.opt.number = true
 
--- ── readable highlights for the monochrome foot palette ──────────
--- foot maps every "colour" to a light grey, so any highlight that puts a
+-- ── readable highlights for the monochrome terminal palette ──────
+-- the terminal (kitty) maps every "colour" to a light grey, so any highlight that puts a
 -- coloured background behind default text became light-on-light. These
 -- redefine those groups: problems are underlined, the rest is light text
 -- on dark grey.  cterm 0 = #111, 8 = #484848, 7 = #bdbdbd, 15 = #f5f5f5,

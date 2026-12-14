@@ -1,0 +1,66 @@
+##############################################
+#                                            #
+#                 Mono Theme                 #
+#                                            #
+##############################################
+# Black / white / grey, matching the sway rice:
+#   bg #000  hover #1a1a1a  line #2a2a2a  border #484848  dim #8a8a8a  fg #fff
+#   selection = inverted (white block, black text), like fuzzel
+# Docs: https://superfile.dev/configure/custom-theme/
+
+# black & white code preview (no colours, only bold/italic)
+code_syntax_highlight = "bw"
+
+#-- Full Screen
+full_screen_fg = "#ffffff"
+full_screen_bg = "#000000"
+
+#-- Gradient (title + progress bars)
+gradient_color = ["#484848", "#ffffff"]
+directory_icon_color = "#ffffff"
+
+#-- File Panel
+file_panel_fg = "#d0d0d0"
+file_panel_bg = "#000000"
+file_panel_border = "#2a2a2a"
+file_panel_border_active = "#ffffff"
+file_panel_top_directory_icon = "#ffffff"
+file_panel_top_path = "#8a8a8a"
+file_panel_item_selected_fg = "#000000"
+file_panel_item_selected_bg = "#ffffff"
+
+#-- Footer
+footer_fg = "#d0d0d0"
+footer_bg = "#000000"
+footer_border = "#2a2a2a"
+footer_border_active = "#ffffff"
+
+#-- Sidebar
+sidebar_fg = "#8a8a8a"
+sidebar_bg = "#000000"
+sidebar_title = "#ffffff"
+sidebar_border = "#2a2a2a"
+sidebar_border_active = "#ffffff"
+sidebar_item_selected_fg = "#000000"
+sidebar_item_selected_bg = "#ffffff"
+sidebar_divider = "#2a2a2a"
+
+#-- Modals
+modal_fg = "#ffffff"
+modal_bg = "#000000"
+modal_border_active = "#ffffff"
+modal_cancel_fg = "#ffffff"
+modal_cancel_bg = "#262626"
+modal_confirm_fg = "#000000"
+modal_confirm_bg = "#ffffff"
+
+#-- Help Menu
+help_menu_hotkey = "#ffffff"
+help_menu_title = "#8a8a8a"
+
+#-- Special
+cursor = "#ffffff"
+correct = "#ffffff"
+error = "#bbbbbb"
+hint = "#8a8a8a"
+cancel = "#6a6a6a"
