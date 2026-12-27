@@ -3,7 +3,7 @@
    Pure black / white, square, monospace. Same language as sway/waybar/fuzzel:
      bg #0a0c10  hover #191d24  line #23282f  border #444a54  dim #8a9099  (midnight)  fg #fff
      selection = inverted (white block, black text)
-   Lives in ~/dotfiles/firefox/chrome, symlinked into the profile.
+   Lives in ~/dotfiles/librewolf/chrome, symlinked into the profile.
    Needs toolkit.legacyUserProfileCustomizations.stylesheets = true (user.js).
    ========================================================================== */
 
