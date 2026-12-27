@@ -24,3 +24,7 @@ Scripts/yt-dlp
 .config/Code - OSS/
 .config/libreoffice/
 .config/cat_installer/
+
+# browser profiles: cookies, history, keys. Never commit
+/.config/librewolf/
+/.config/mozilla/
