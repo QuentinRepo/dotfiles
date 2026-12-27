@@ -1,9 +1,13 @@
 [Default Applications]
-x-scheme-handler/http=firefox.desktop
-x-scheme-handler/https=firefox.desktop
+x-scheme-handler/http=librewolf.desktop
+x-scheme-handler/https=librewolf.desktop
+text/html=librewolf.desktop
+application/xhtml+xml=librewolf.desktop
+application/pdf=librewolf.desktop
 image/jpeg=imv.desktop
 inode/directory=superfile.desktop
+x-scheme-handler/discord=vesktop.desktop
 
 [Added Associations]
-image/png=imv.desktop;firefox.desktop;
+image/png=imv.desktop;librewolf.desktop;
 image/jpeg=imv.desktop;

@@ -65,7 +65,7 @@ focus_follows_mouse yes
 floating_modifier $mod normal
 
 # ── window rules ───────────────────────────────────────────────
-assign [app_id="tidal-hifi"] workspace number 9
+# assign [app_id="tidal-hifi"] workspace number 9   # off: tidal opens on the current workspace
 for_window [app_id="pavucontrol"] floating enable, resize set 800 500, move position center
 for_window [app_id="superfile"] floating enable, resize set 1280 760, move position center
 for_window [app_id="nm-connection-editor"] floating enable, resize set 720 520, move position center
@@ -101,7 +101,7 @@ bindsym $mod+Shift+b exec ~/Scripts/toggle-waybar
 bindsym $mod+Shift+t exec ~/Scripts/toggle-terminal-transparency
 bindsym $mod+o exec ~/Scripts/files
 # Alt + letter: jump to the app if it is open, otherwise start it
-bindsym Mod1+f exec ~/Scripts/focus-or-run firefox firefox
+bindsym Mod1+f exec ~/Scripts/focus-or-run librewolf librewolf
 bindsym Mod1+s exec ~/Scripts/focus-or-run steam steam
 bindsym Mod1+d exec ~/Scripts/focus-or-run vesktop vesktop
 bindsym $mod+Shift+q kill

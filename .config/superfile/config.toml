@@ -179,3 +179,23 @@ zoxide_support = false
 #   pdf = "zathura"
 #   conf = "nvim"
 [open_with]
+# Each of these opens a NEW window, so it shows up on the workspace you're on
+# (the system defaults reused a LibreWolf/LibreOffice already open elsewhere).
+# images → imv
+png = "imv"
+jpg = "imv"
+jpeg = "imv"
+gif = "imv"
+webp = "imv"
+bmp = "imv"
+# pdf, web pages, audio, video → a new LibreWolf window
+pdf = "/home/q/Scripts/librewolf-here"
+html = "/home/q/Scripts/librewolf-here"
+svg = "/home/q/Scripts/librewolf-here"
+mp3 = "/home/q/Scripts/librewolf-here"
+flac = "/home/q/Scripts/librewolf-here"
+wav = "/home/q/Scripts/librewolf-here"
+ogg = "/home/q/Scripts/librewolf-here"
+mp4 = "/home/q/Scripts/librewolf-here"
+webm = "/home/q/Scripts/librewolf-here"
+mkv = "/home/q/Scripts/librewolf-here"
