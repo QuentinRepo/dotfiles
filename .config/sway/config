@@ -95,7 +95,6 @@ bindsym $mod+o exec thunar
 # Alt + letter: jump to the app if it is open, otherwise start it
 bindsym Mod1+f exec ~/Scripts/focus-or-run librewolf librewolf
 bindsym Mod1+s exec ~/Scripts/focus-or-run steam steam
-bindsym Mod1+d exec ~/Scripts/focus-or-run vesktop vesktop
 bindsym Mod1+b exec ~/Scripts/focus-or-run com.github.johnfactotum.Foliate foliate
 bindsym $mod+Shift+q kill
 bindsym $mod+q kill
