@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # toggle-terminal-transparency — switch kitty between see-through and solid.
 # Bound to Super+Shift+T. kitty reloads its config on SIGUSR1, so every open
-# terminal changes right away (windows started with their own -o settings,
-# like superfile, keep them).
+# terminal changes right away (windows started with their own -o settings
+# keep them).
 
 CONF="$HOME/.config/kitty/kitty.conf"
 SEE_THROUGH=0.85   # your usual value

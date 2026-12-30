@@ -5,7 +5,7 @@ text/html=librewolf.desktop
 application/xhtml+xml=librewolf.desktop
 application/pdf=librewolf.desktop
 image/jpeg=imv.desktop
-inode/directory=superfile.desktop
+inode/directory=thunar.desktop
 x-scheme-handler/discord=vesktop.desktop
 
 [Added Associations]

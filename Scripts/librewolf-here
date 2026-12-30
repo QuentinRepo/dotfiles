@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# librewolf-here — open files in a NEW LibreWolf window (lands on the current
-# workspace) instead of a tab in the existing window, wherever that is.
-# Used by superfile's [open_with] rules (~/.config/superfile/config.toml).
-exec librewolf --new-window "$@"
