@@ -1,30 +1,49 @@
+# ── .config: ignore everything, then allow only what is shared ──
+# Apps save logins, cookies and caches here, so new folders stay private.
+# To share a new one, add a line:  !/.config/NAME/
+/.config/*
+!/.config/cava/
+!/.config/fastfetch/
+!/.config/fuzzel/
+!/.config/gtk-3.0/
+!/.config/gtk-4.0/
+!/.config/kanshi/
+!/.config/kitty/
+!/.config/mako/
+!/.config/mimeapps.list
+!/.config/mpd/
+!/.config/mpdscribble/
+!/.config/nvim/
+!/.config/rmpc/
+!/.config/starship.toml
+!/.config/sway/
+!/.config/swayidle/
+!/.config/swaylock/
+!/.config/vicinae/
+!/.config/waybar/
+!/.config/yazi/
+!/.config/Thunar/
+
+# only part of these folders is shared
+!/.config/tidal-hifi/
+/.config/tidal-hifi/*
+!/.config/tidal-hifi/themes/
+!/.config/vesktop/
+/.config/vesktop/*
+!/.config/vesktop/themes/
+!/.config/xfce4/
+/.config/xfce4/*
+!/.config/xfce4/xfconf/
+/.config/xfce4/xfconf/*
+!/.config/xfce4/xfconf/xfce-perchannel-xml/
+/.config/xfce4/xfconf/xfce-perchannel-xml/*
+!/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
+
 # Neovim plugin lock (auto-generated)
-.config/nvim/lazy-lock.json
+/.config/nvim/lazy-lock.json
 
 # Binary files
-Scripts/yt-dlp
-
-# ── app data: logins, cookies, caches (never commit) ──
-.config/discord/
-.config/tidal-hifi/*
-!.config/tidal-hifi/themes/
-.config/vesktop/*
-!.config/vesktop/themes/
-.config/obsidian/
-.config/millennium/
-.config/dconf/
-.config/pulse/
-.config/go/
-.config/Electron/
+/Scripts/yt-dlp
 
 # backups
 *.bak
-
-# app profiles/caches picked up by accident (no real settings inside)
-.config/Code - OSS/
-.config/libreoffice/
-.config/cat_installer/
-
-# browser profiles: cookies, history, keys. Never commit
-/.config/librewolf/
-/.config/mozilla/
