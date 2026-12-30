@@ -1,0 +1,5 @@
+{
+    "label": "Candlelight",
+    "light": { "fg": "#dcc9a0", "bg": "#2a2118", "link": "#d79a5b" },
+    "dark": { "fg": "#dcc9a0", "bg": "#2a2118", "link": "#d79a5b" }
+}

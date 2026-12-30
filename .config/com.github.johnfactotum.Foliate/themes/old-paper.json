@@ -1,0 +1,5 @@
+{
+    "label": "Old Paper",
+    "light": { "fg": "#43341f", "bg": "#f3e6c4", "link": "#8a4b1f" },
+    "dark": { "fg": "#43341f", "bg": "#f3e6c4", "link": "#8a4b1f" }
+}
