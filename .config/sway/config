@@ -65,11 +65,8 @@ focus_follows_mouse yes
 floating_modifier $mod normal
 
 # ── window rules ───────────────────────────────────────────────
-# assign [app_id="tidal-hifi"] workspace number 9   # off: tidal opens on the current workspace
 for_window [app_id="pavucontrol"] floating enable, resize set 800 500, move position center
 for_window [app_id="nm-connection-editor"] floating enable, resize set 720 520, move position center
-for_window [app_id="io.github.kaii_lb.Overskride"] floating enable, resize set 720 560, move position center
-for_window [app_id="mpv"] floating enable, resize set 960 540, move position center
 for_window [window_role="pop-up"] floating enable
 for_window [window_type="dialog"] floating enable
 
@@ -78,10 +75,6 @@ exec waybar
 exec mako
 exec nm-applet --indicator
 exec ~/Scripts/battery-monitor
-#exec swayidle -w \
-#    timeout 300 'swaylock -f' \
-#    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#    before-sleep 'swaylock -f'
 
 # ── apps ───────────────────────────────────────────────────────
 bindsym $mod+Return exec $term
@@ -103,6 +96,7 @@ bindsym $mod+o exec thunar
 bindsym Mod1+f exec ~/Scripts/focus-or-run librewolf librewolf
 bindsym Mod1+s exec ~/Scripts/focus-or-run steam steam
 bindsym Mod1+d exec ~/Scripts/focus-or-run vesktop vesktop
+bindsym Mod1+b exec ~/Scripts/focus-or-run com.github.johnfactotum.Foliate foliate
 bindsym $mod+Shift+q kill
 bindsym $mod+q kill
 
@@ -131,7 +125,6 @@ bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
 
 # ── session ────────────────────────────────────────────────────
 bindsym $mod+Shift+c reload
-#bindsym $mod+Escape exec swaylock -f
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
 
 # ── focus / move ───────────────────────────────────────────────

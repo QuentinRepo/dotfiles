@@ -42,7 +42,7 @@ pair_connect() { # mac name
     note "pairing…" "$name"
     timeout 25 bluetoothctl pair "$mac" >/dev/null 2>&1
     if [[ $(field "$mac" Paired) != yes ]]; then
-        note -u critical "pairing failed" "$name — if it asks for a PIN, use overskride"
+        note -u critical "pairing failed" "$name"
         return 1
     fi
     bt trust "$mac" >/dev/null
@@ -107,7 +107,6 @@ main() {
         rows+=("󰂲  bluetooth off");     act+=(off)
         header="bluetooth on · $n_conn connected  (● connected  + new)"
     fi
-    command -v overskride >/dev/null && { rows+=("󰒓  open overskride…"); act+=(gui); }
 
     i=$(printf '%s\n' "${rows[@]}" | menu "bluetooth  " "$header") || exit 0
     case ${act[$i]} in
@@ -115,7 +114,6 @@ main() {
         scan) scan; main ;;
         on)   rfkill unblock bluetooth 2>/dev/null; bt power on >/dev/null && note "bluetooth on"; main ;;
         off)  bt power off >/dev/null && note "bluetooth off" ;;
-        gui)  overskride & disown ;;
         sep)  main ;;
     esac
 }

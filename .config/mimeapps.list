@@ -4,10 +4,13 @@ x-scheme-handler/https=librewolf.desktop
 text/html=librewolf.desktop
 application/xhtml+xml=librewolf.desktop
 application/pdf=librewolf.desktop
+application/epub+zip=com.github.johnfactotum.Foliate.desktop
 image/jpeg=imv.desktop
 inode/directory=thunar.desktop
 x-scheme-handler/discord=vesktop.desktop
+application/zip=userapp-unzip-6L0Y03.desktop
 
 [Added Associations]
 image/png=imv.desktop;librewolf.desktop;
 image/jpeg=imv.desktop;
+application/zip=userapp-unzip-6L0Y03.desktop;
